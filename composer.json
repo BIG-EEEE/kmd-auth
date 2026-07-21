@@ -1,0 +1,25 @@
+{
+    "name": "kmd/kmd-auth",
+    "description": "KMD Auth — a premium, SaaS-grade authentication experience for WordPress.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "KMD",
+            "homepage": "https://kwesimooredigital.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "KMDAuth\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

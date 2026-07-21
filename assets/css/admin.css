@@ -1,0 +1,14 @@
+/**
+ * KMD Auth — Settings page styles. Loaded only on the plugin's own
+ * admin screen (see src/Admin/Assets.php).
+ */
+
+.kmd-auth-settings .form-table th {
+	width: 220px;
+}
+
+.kmd-auth-settings input[type="color"] {
+	padding: 2px;
+	width: 60px;
+	height: 32px;
+}

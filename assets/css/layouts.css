@@ -1,0 +1,131 @@
+/**
+ * KMD Auth — The three built-in layout templates.
+ */
+
+/* Template 1: Split Screen (SocietyHub Pro style) */
+.kmd-layout--split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	min-height: 100vh;
+}
+
+.kmd-layout--split .kmd-layout__form-panel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var( --kmd-space-7 );
+}
+
+.kmd-layout--split .kmd-layout__form-inner {
+	width: 100%;
+	max-width: var( --kmd-form-panel-max );
+}
+
+.kmd-layout--split .kmd-layout__marketing-panel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var( --kmd-space-7 );
+	background: linear-gradient( 135deg, var( --kmd-color-accent ), var( --kmd-color-accent-hover ) );
+}
+
+.kmd-background-panel {
+	max-width: 420px;
+	color: var( --kmd-color-accent-contrast );
+}
+
+@media ( max-width: 960px ) {
+	.kmd-layout--split {
+		grid-template-columns: 1fr;
+	}
+
+	.kmd-layout--split .kmd-layout__marketing-panel {
+		display: none;
+	}
+}
+
+/* Template 2: Centered Glass Card */
+.kmd-layout--glass {
+	position: relative;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: radial-gradient( circle at 20% 20%, #1e2140, #0b0d12 60% );
+	overflow: hidden;
+	padding: var( --kmd-space-5 );
+}
+
+.kmd-layout__shape {
+	position: absolute;
+	border-radius: var( --kmd-radius-full );
+	filter: blur( 60px );
+	opacity: 0.5;
+}
+
+.kmd-layout__shape--one { width: 260px; height: 260px; top: -60px; left: -60px; background: var( --kmd-color-accent ); }
+.kmd-layout__shape--two { width: 320px; height: 320px; bottom: -100px; right: -80px; background: #22d3ee; }
+.kmd-layout__shape--three { width: 180px; height: 180px; top: 40%; right: 10%; background: #f472b6; }
+
+.kmd-glass-card {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: var( --kmd-form-panel-max );
+	padding: var( --kmd-space-7 );
+	border-radius: var( --kmd-radius-xl );
+	background: rgba( 255, 255, 255, 0.06 );
+	border: 1px solid rgba( 255, 255, 255, 0.12 );
+	backdrop-filter: blur( 20px );
+	color: #f3f4f6;
+	box-shadow: var( --kmd-shadow-xl );
+}
+
+.kmd-layout--glass .kmd-field__input {
+	background: rgba( 255, 255, 255, 0.06 );
+	border-color: rgba( 255, 255, 255, 0.16 );
+	color: #f3f4f6;
+}
+
+.kmd-layout--glass .kmd-subtitle {
+	color: rgba( 243, 244, 246, 0.7 );
+}
+
+/* Template 3: Minimal Mobile App */
+.kmd-layout--minimal {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var( --kmd-color-bg-subtle );
+	padding: var( --kmd-space-5 );
+}
+
+.kmd-minimal-card {
+	width: 100%;
+	max-width: 400px;
+	padding: var( --kmd-space-7 ) var( --kmd-space-6 );
+	border-radius: var( --kmd-radius-xl );
+	background: var( --kmd-color-surface );
+	box-shadow: var( --kmd-shadow-lg );
+}
+
+.kmd-layout--minimal .kmd-heading {
+	text-align: center;
+}
+
+.kmd-layout--minimal .kmd-subtitle {
+	text-align: center;
+}
+
+.kmd-layout--minimal .kmd-logo {
+	justify-content: center;
+}
+
+/* Shortcode-embedded full-viewport takeover */
+.kmd-auth--embedded {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	overflow: auto;
+}
