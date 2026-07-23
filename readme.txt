@@ -20,7 +20,7 @@ separate user database, no custom tables.
 
 = Highlights =
 
-* Three built-in, fully brandable templates (Split Screen, Split Testimonial, Aurora Serif)
+* Two built-in, fully brandable templates (Split Testimonial, Aurora Serif)
 * Native login, registration, forgot/reset password, and logout via `wp_signon()`, `wp_insert_user()`, and core's password-reset primitives
 * Google sign-in (OAuth 2.0 authorization code flow), architected to support Facebook/Apple in future releases
 * Place authentication anywhere: shortcodes, native Elementor widgets, Gutenberg blocks, or an auth popup triggerable from any button
@@ -63,7 +63,7 @@ Elementor — KMD Auth → Pages can create those for you.
 
 = Can I use my own design instead of the built-in templates? =
 
-Yes — three templates ship with full content/branding controls, and every
+Yes — both templates ship with full content/branding controls, and every
 template renders through the same shared component system, so a custom
 template only needs to change presentation, not logic.
 
@@ -74,18 +74,17 @@ email address, before creating a new user.
 
 == Screenshots ==
 
-1. Template 1 — Modern Split Screen
-2. Template 2 — Split Testimonial
-3. Template 3 — Aurora Serif
-4. Admin dashboard
-5. Template & branding settings with live preview
+1. Template 1 — Split Testimonial
+2. Template 2 — Aurora Serif
+3. Admin dashboard
+4. Template & branding settings with live preview
 
 == Changelog ==
 
 = 1.0.0 =
 * First stable release.
-* Three production templates, two of them newly adapted from reference designs, fully settings-driven (headings, colors, images, testimonials, CTAs, footer).
-* Fully dynamic branding engine (logos, favicon, support links, wording, email sender identity).
+* Two production templates, adapted from reference designs, fully settings-driven (headings, colors, images, testimonials, logo strip).
+* Fully dynamic branding engine (logo, favicon, support links, wording, email sender identity).
 * Redesigned admin: top-level "KMD Auth" menu, SaaS-style dashboard, per-page template override, import/export, system status, documentation.
 * Developer hooks/filters and a `KMD_Auth` PHP API facade.
 * RTL stylesheet, translation-ready strings throughout.
@@ -96,4 +95,4 @@ email address, before creating a new user.
 == Upgrade Notice ==
 
 = 1.0.0 =
-First stable release. If you customized Template 2 (Glass Card) or Template 3 (Minimal Mobile) directly, note those two templates have been replaced by Split Testimonial and Aurora Serif — reselect a template under KMD Auth → Templates after updating.
+First stable release. If you customized the old "Modern Split Screen" template directly, note it has been retired — reselect Split Testimonial or Aurora Serif under KMD Auth → Templates after updating.

@@ -27,10 +27,9 @@ final class ShortcodeManager implements Registrable {
 	];
 
 	private const TEMPLATE_ALIASES = [
-		'split'       => 'split-screen',
 		'testimonial' => 'split-testimonial',
 		'aurora'      => 'split-aurora',
-		// Numeric aliases ("1"/"2"/"3") are resolved by TemplateRegistry
+		// Numeric aliases ("1"/"2") are resolved by TemplateRegistry
 		// itself, so they intentionally pass through untouched here.
 	];
 
@@ -163,9 +162,8 @@ final class ShortcodeManager implements Registrable {
 		$class = trim( 'kmd-auth kmd-auth--embedded kmd-auth--' . $form . ( $this->appearance->animations_enabled() ? '' : ' kmd-auth--no-animations' ) . ( '' !== $extra_class ? ' ' . $extra_class : '' ) );
 
 		return sprintf(
-			'<div class="%1$s" data-kmd-theme="%2$s" data-kmd-button-style="%3$s" style="%4$s">%5$s</div>',
+			'<div class="%1$s" data-kmd-button-style="%2$s" style="%3$s">%4$s</div>',
 			esc_attr( $class ),
-			esc_attr( $this->appearance->theme() ),
 			esc_attr( $this->appearance->button_style() ),
 			esc_attr( $this->appearance->inline_style() ),
 			$content

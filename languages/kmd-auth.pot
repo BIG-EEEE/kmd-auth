@@ -9,7 +9,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: kmd-auth\n"
 
-#: templates/admin/dashboard.php:67
+#: templates/admin/partials/dashboard-content.php:61
 msgid "%d connected"
 msgstr ""
 
@@ -17,11 +17,11 @@ msgstr ""
 msgid "A premium, SaaS-grade authentication experience for WordPress — native login, registration, password recovery, Google sign-in, and full builder integration (Elementor, Gutenberg, shortcodes, popups)."
 msgstr ""
 
-#: src/Config/Fields.php:245 templates/admin/dashboard.php:118
+#: src/Config/Fields.php:228 templates/admin/partials/dashboard-content.php:111
 msgid "About"
 msgstr ""
 
-#: src/Config/Fields.php:69 templates/admin/dashboard.php:94
+#: src/Config/Fields.php:68 templates/admin/partials/dashboard-content.php:88
 msgid "Accent Color"
 msgstr ""
 
@@ -29,7 +29,7 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: templates/admin/dashboard.php:60
+#: templates/admin/partials/dashboard-content.php:54
 msgid "Active Template"
 msgstr ""
 
@@ -37,19 +37,19 @@ msgstr ""
 msgid "Active Theme"
 msgstr ""
 
-#: src/Config/Fields.php:51
+#: src/Config/Fields.php:50
 msgid "Administrator"
 msgstr ""
 
-#: src/Config/Fields.php:187
+#: src/Config/Fields.php:170
 msgid "Administrator Emergency Bypass"
 msgstr ""
 
-#: src/Config/Fields.php:226
+#: src/Config/Fields.php:209
 msgid "Advanced"
 msgstr ""
 
-#: src/Config/Fields.php:40
+#: src/Config/Fields.php:39
 msgid "Allow Username Login"
 msgstr ""
 
@@ -57,11 +57,11 @@ msgstr ""
 msgid "Already have an account? Sign in"
 msgstr ""
 
-#: src/Config/Fields.php:67
+#: src/Config/Fields.php:66
 msgid "Appearance"
 msgstr ""
 
-#: src/Config/Fields.php:160 templates/admin/dashboard.php:21
+#: src/Config/Fields.php:143 templates/admin/partials/dashboard-content.php:21
 msgid "Apple"
 msgstr ""
 
@@ -69,7 +69,7 @@ msgstr ""
 msgid "Auth Card"
 msgstr ""
 
-#: src/Config/Fields.php:36
+#: src/Config/Fields.php:35 templates/admin/partials/sidebar.php:18
 msgid "Authentication"
 msgstr ""
 
@@ -77,11 +77,11 @@ msgstr ""
 msgid "Authentication Template"
 msgstr ""
 
-#: src/Config/Fields.php:49
+#: src/Config/Fields.php:48
 msgid "Author"
 msgstr ""
 
-#: src/Config/Fields.php:41
+#: src/Config/Fields.php:40
 msgid "Auto Login After Registration"
 msgstr ""
 
@@ -93,27 +93,23 @@ msgstr ""
 msgid "Back to sign in"
 msgstr ""
 
-#: src/Config/Fields.php:131
+#: src/Config/Fields.php:126
 msgid "Background Color"
 msgstr ""
 
-#: src/Config/Fields.php:130
-msgid "Background Image"
-msgstr ""
-
-#: src/Config/Fields.php:72
+#: src/Config/Fields.php:71
 msgid "Border Radius"
 msgstr ""
 
-#: src/Config/Fields.php:38 templates/admin/dashboard.php:93
+#: src/Config/Fields.php:37 templates/admin/partials/dashboard-content.php:87
 msgid "Brand Name"
 msgstr ""
 
-#: templates/admin/dashboard.php:90
+#: templates/admin/partials/dashboard-content.php:84
 msgid "Brand Overview"
 msgstr ""
 
-#: src/Config/Fields.php:94
+#: src/Config/Fields.php:92
 msgid "Branding"
 msgstr ""
 
@@ -121,43 +117,27 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: src/Config/Fields.php:82
+#: templates/admin/partials/settings-content.php:113
+msgid "Button Label (optional)"
+msgstr ""
+
+#: src/Config/Fields.php:81
 msgid "Button Style"
 msgstr ""
 
-#: templates/admin/settings.php:100
-msgid "Button label override (optional)"
-msgstr ""
-
-#: src/Config/Fields.php:146
-msgid "CTA Button Link"
-msgstr ""
-
-#: src/Config/Fields.php:145
-msgid "CTA Button Text"
-msgstr ""
-
-#: src/Config/Fields.php:144
-msgid "CTA Description"
-msgstr ""
-
-#: src/Config/Fields.php:143
-msgid "CTA Title"
-msgstr ""
-
-#: templates/admin/dashboard.php:62
+#: templates/admin/partials/dashboard-content.php:56
 msgid "Change template"
 msgstr ""
 
-#: templates/admin/settings.php:75
+#: templates/admin/partials/settings-content.php:84
 msgid "Choose Image"
 msgstr ""
 
-#: templates/admin/dashboard.php:81
+#: templates/admin/partials/dashboard-content.php:75
 msgid "Choose a Template"
 msgstr ""
 
-#: templates/admin/settings.php:96
+#: templates/admin/partials/settings-content.php:107
 msgid "Client ID"
 msgstr ""
 
@@ -165,7 +145,7 @@ msgstr ""
 msgid "Client ID and Client Secret are both required."
 msgstr ""
 
-#: templates/admin/settings.php:98
+#: templates/admin/partials/settings-content.php:110
 msgid "Client Secret"
 msgstr ""
 
@@ -181,11 +161,11 @@ msgstr ""
 msgid "Confirm password"
 msgstr ""
 
-#: templates/admin/dashboard.php:83
+#: templates/admin/partials/dashboard-content.php:77
 msgid "Connect Google"
 msgstr ""
 
-#: templates/admin/settings.php:85 templates/admin/tabs/system_status.php:19
+#: templates/admin/partials/settings-content.php:95 templates/admin/tabs/system_status.php:19
 msgid "Connected"
 msgstr ""
 
@@ -193,15 +173,15 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: src/Components/OAuthButton.php:21 templates/partials/oauth-buttons.php:35
+#: src/Components/OAuthButton.php:21 templates/admin/partials/settings-content.php:114 templates/partials/oauth-buttons.php:35
 msgid "Continue with %s"
 msgstr ""
 
-#: src/Config/Fields.php:48
+#: src/Config/Fields.php:47
 msgid "Contributor"
 msgstr ""
 
-#: src/Config/Fields.php:104
+#: src/Config/Fields.php:100
 msgid "Copyright Text"
 msgstr ""
 
@@ -213,19 +193,19 @@ msgstr ""
 msgid "Could not reach Google. Please try again."
 msgstr ""
 
-#: templates/admin/tabs/pages.php:64
+#: templates/admin/tabs/pages.php:65
 msgid "Create / Refresh Pages"
 msgstr ""
 
-#: src/Config/Fields.php:119
+#: src/Config/Fields.php:115
 msgid "Create Account Button Label"
 msgstr ""
 
-#: templates/admin/dashboard.php:84
+#: templates/admin/partials/dashboard-content.php:78
 msgid "Create Pages"
 msgstr ""
 
-#: src/Config/Defaults.php:64 src/Core/AuthShell.php:66
+#: src/Config/Defaults.php:61 src/Core/AuthShell.php:66
 msgid "Create account"
 msgstr ""
 
@@ -233,31 +213,23 @@ msgstr ""
 msgid "Create an account"
 msgstr ""
 
-#: src/Config/Defaults.php:57
+#: src/Config/Defaults.php:54
 msgid "Create your account"
 msgstr ""
 
-#: templates/admin/tabs/pages.php:44
+#: templates/admin/tabs/pages.php:45
 msgid "Created"
 msgstr ""
 
-#: src/Config/Fields.php:89 templates/admin/dashboard.php:95
-msgid "Dark Mode"
-msgstr ""
-
-#: src/Config/Fields.php:98
-msgid "Dark-Background Logo"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:42 src/Admin/SettingsPage.php:43
+#: src/Admin/AdminAjaxController.php:46 src/Admin/SettingsPage.php:67 src/Admin/SettingsPage.php:68 templates/admin/dashboard.php:20 templates/admin/partials/sidebar.php:38
 msgid "Dashboard"
 msgstr ""
 
-#: src/Config/Fields.php:228
+#: src/Config/Fields.php:211
 msgid "Debug Mode"
 msgstr ""
 
-#: src/Config/Fields.php:45
+#: src/Config/Fields.php:44
 msgid "Default Role For New Users"
 msgstr ""
 
@@ -265,8 +237,12 @@ msgstr ""
 msgid "Default Tab"
 msgstr ""
 
-#: src/Config/Fields.php:129
+#: src/Config/Fields.php:125
 msgid "Description"
+msgstr ""
+
+#: templates/admin/partials/sidebar.php:17
+msgid "Design"
 msgstr ""
 
 #: templates/admin/tabs/documentation.php:17
@@ -277,23 +253,23 @@ msgstr ""
 msgid "Diagnostics"
 msgstr ""
 
-#: templates/admin/dashboard.php:106
+#: templates/admin/partials/dashboard-content.php:99
 msgid "Disabled"
 msgstr ""
 
-#: templates/admin/settings.php:103
+#: templates/admin/partials/settings-content.php:117
 msgid "Display order:"
 msgstr ""
 
-#: src/Config/Fields.php:241 templates/admin/dashboard.php:116 templates/admin/tabs/documentation.php:13
+#: src/Config/Fields.php:224 templates/admin/partials/dashboard-content.php:109 templates/admin/tabs/documentation.php:13
 msgid "Documentation"
 msgstr ""
 
-#: templates/admin/dashboard.php:114
+#: templates/admin/partials/dashboard-content.php:107
 msgid "Documentation & Links"
 msgstr ""
 
-#: src/Config/Fields.php:102
+#: src/Config/Fields.php:98
 msgid "Documentation URL"
 msgstr ""
 
@@ -305,11 +281,11 @@ msgstr ""
 msgid "Download every KMD Auth setting — branding, templates, colors, typography, emails, social login, redirects — as a single JSON file."
 msgstr ""
 
-#: templates/admin/tabs/pages.php:51
+#: templates/admin/tabs/pages.php:52
 msgid "Edit"
 msgstr ""
 
-#: src/Config/Fields.php:50
+#: src/Config/Fields.php:49
 msgid "Editor"
 msgstr ""
 
@@ -321,31 +297,31 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: src/Config/Fields.php:171
+#: src/Config/Fields.php:154
 msgid "Email Footer Links"
 msgstr ""
 
-#: src/Config/Fields.php:168
+#: src/Config/Fields.php:151
 msgid "Email Footer Text"
 msgstr ""
 
-#: src/Config/Fields.php:164
+#: src/Config/Fields.php:147
 msgid "Emails"
 msgstr ""
 
-#: src/Config/Fields.php:90
+#: src/Config/Fields.php:88
 msgid "Enable Animations"
 msgstr ""
 
-#: src/Config/Fields.php:203
+#: src/Config/Fields.php:186
 msgid "Enable Auth Popup"
 msgstr ""
 
-#: src/Config/Fields.php:218
+#: src/Config/Fields.php:201
 msgid "Enable Rate Limiting"
 msgstr ""
 
-#: templates/admin/dashboard.php:106 templates/admin/settings.php:46 templates/admin/settings.php:93
+#: templates/admin/partials/dashboard-content.php:99 templates/admin/partials/settings-content.php:104
 msgid "Enabled"
 msgstr ""
 
@@ -353,23 +329,23 @@ msgstr ""
 msgid "Export"
 msgstr ""
 
-#: src/Config/Fields.php:77
+#: src/Config/Fields.php:76
 msgid "Extra Large"
 msgstr ""
 
-#: src/Config/Fields.php:159 templates/admin/dashboard.php:20
+#: src/Config/Fields.php:142 templates/admin/partials/dashboard-content.php:20
 msgid "Facebook"
 msgstr ""
 
-#: src/Config/Fields.php:208
+#: src/Config/Fields.php:191
 msgid "Fade"
 msgstr ""
 
-#: src/Config/Fields.php:99
+#: src/Config/Fields.php:95
 msgid "Favicon"
 msgstr ""
 
-#: src/Config/Fields.php:103 src/Config/Fields.php:152
+#: src/Config/Fields.php:99
 msgid "Footer Text"
 msgstr ""
 
@@ -377,7 +353,7 @@ msgstr ""
 msgid "Forgot Password"
 msgstr ""
 
-#: src/Config/Fields.php:114
+#: src/Config/Fields.php:110
 msgid "Forgot Password Heading"
 msgstr ""
 
@@ -385,11 +361,11 @@ msgstr ""
 msgid "Forgot Password Page"
 msgstr ""
 
-#: src/Config/Fields.php:61
+#: src/Config/Fields.php:60
 msgid "Forgot Password Slug"
 msgstr ""
 
-#: src/Config/Fields.php:115
+#: src/Config/Fields.php:111
 msgid "Forgot Password Subheading"
 msgstr ""
 
@@ -397,11 +373,11 @@ msgstr ""
 msgid "Forgot password?"
 msgstr ""
 
-#: src/Config/Defaults.php:59
+#: src/Config/Defaults.php:56
 msgid "Forgot your password?"
 msgstr ""
 
-#: src/Config/Fields.php:201
+#: src/Config/Fields.php:184
 msgid "Frontend Integration"
 msgstr ""
 
@@ -409,7 +385,7 @@ msgstr ""
 msgid "Full Documentation"
 msgstr ""
 
-#: templates/admin/dashboard.php:109
+#: templates/admin/partials/dashboard-content.php:102
 msgid "Full diagnostics"
 msgstr ""
 
@@ -417,7 +393,7 @@ msgstr ""
 msgid "Full name"
 msgstr ""
 
-#: src/Config/Fields.php:42
+#: src/Config/Fields.php:41
 msgid "Generate Username From Email"
 msgstr ""
 
@@ -425,7 +401,7 @@ msgstr ""
 msgid "Glass Card"
 msgstr ""
 
-#: src/Config/Fields.php:158 src/Providers/Google/GoogleProvider.php:28 templates/admin/dashboard.php:19
+#: src/Config/Fields.php:141 src/Providers/Google/GoogleProvider.php:28 templates/admin/partials/dashboard-content.php:19
 msgid "Google"
 msgstr ""
 
@@ -433,7 +409,7 @@ msgstr ""
 msgid "Google OAuth"
 msgstr ""
 
-#: templates/admin/settings.php:108
+#: templates/admin/partials/settings-content.php:122
 msgid "Google OAuth Callback URL"
 msgstr ""
 
@@ -445,11 +421,11 @@ msgstr ""
 msgid "Google sign-in failed. Please try again."
 msgstr ""
 
-#: src/Config/Fields.php:133
+#: src/Config/Fields.php:128
 msgid "Gradient End"
 msgstr ""
 
-#: src/Config/Fields.php:132
+#: src/Config/Fields.php:127
 msgid "Gradient Start"
 msgstr ""
 
@@ -457,19 +433,19 @@ msgstr ""
 msgid "Gutenberg: insert the \"KMD Login\", \"KMD Register\", or \"KMD Auth\" block."
 msgstr ""
 
-#: src/Config/Fields.php:127
+#: src/Config/Fields.php:123
 msgid "Heading"
 msgstr ""
 
-#: src/Config/Fields.php:136
-msgid "Hero Image"
+#: templates/admin/partials/sidebar.php:21
+msgid "Help"
 msgstr ""
 
 #: src/Providers/Elementor/Widgets/BaseAuthWidget.php:85
 msgid "Hide"
 msgstr ""
 
-#: src/Config/Fields.php:229
+#: src/Config/Fields.php:212
 msgid "Hide KMD Branding (White Label)"
 msgstr ""
 
@@ -477,7 +453,7 @@ msgstr ""
 msgid "If an account exists for that email, a password reset link has been sent."
 msgstr ""
 
-#: src/Config/Fields.php:135
+#: src/Config/Fields.php:129
 msgid "Illustration Image"
 msgstr ""
 
@@ -485,7 +461,7 @@ msgstr ""
 msgid "Import"
 msgstr ""
 
-#: src/Config/Fields.php:233 templates/admin/dashboard.php:117
+#: src/Config/Fields.php:216 templates/admin/partials/dashboard-content.php:110
 msgid "Import / Export"
 msgstr ""
 
@@ -493,7 +469,11 @@ msgstr ""
 msgid "Import Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:31 src/Admin/SettingsPage.php:32 src/Providers/Elementor/ElementorIntegration.php:38 templates/admin/dashboard.php:49 templates/admin/tabs/about.php:9
+#: templates/admin/partials/sidebar.php:19
+msgid "Integration"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:56 src/Admin/SettingsPage.php:57 src/Providers/Elementor/ElementorIntegration.php:38 templates/admin/partials/sidebar.php:27 templates/admin/tabs/about.php:9
 msgid "KMD Auth"
 msgstr ""
 
@@ -513,7 +493,7 @@ msgstr ""
 msgid "KMD Auth cannot start: run \"composer install\" inside the plugin folder."
 msgstr ""
 
-#: templates/admin/tabs/pages.php:20
+#: templates/admin/tabs/pages.php:21
 msgid "KMD Auth works without any pages — /login, /register, etc. are virtual routes handled directly by the plugin. Create real WordPress pages here only if you want to edit the auth screens with a page builder like Elementor, which needs an actual page to attach to."
 msgstr ""
 
@@ -529,19 +509,15 @@ msgstr ""
 msgid "KMD Register Form"
 msgstr ""
 
-#: src/Config/Fields.php:188
+#: src/Config/Fields.php:171
 msgid "Keeps wp-login.php reachable for administrators even when the redirects above are on — prevents a misconfiguration from locking everyone out."
 msgstr ""
 
-#: src/Config/Fields.php:76
+#: src/Config/Fields.php:75
 msgid "Large"
 msgstr ""
 
-#: src/Config/Fields.php:97
-msgid "Light-Background Logo"
-msgstr ""
-
-#: src/Shortcodes/ShortcodeManager.php:98
+#: src/Shortcodes/ShortcodeManager.php:97
 msgid "Log out"
 msgstr ""
 
@@ -549,7 +525,7 @@ msgstr ""
 msgid "Login"
 msgstr ""
 
-#: src/Config/Fields.php:110
+#: src/Config/Fields.php:106
 msgid "Login Heading"
 msgstr ""
 
@@ -557,51 +533,51 @@ msgstr ""
 msgid "Login Page"
 msgstr ""
 
-#: src/Config/Fields.php:190
+#: src/Config/Fields.php:173
 msgid "Login Redirect URL"
 msgstr ""
 
-#: src/Config/Fields.php:59
+#: src/Config/Fields.php:58
 msgid "Login Slug"
 msgstr ""
 
-#: src/Config/Fields.php:111
+#: src/Config/Fields.php:107
 msgid "Login Subheading"
 msgstr ""
 
-#: src/Config/Fields.php:96
-msgid "Logo (default)"
+#: src/Config/Fields.php:94
+msgid "Logo"
 msgstr ""
 
-#: src/Config/Fields.php:142
+#: src/Config/Fields.php:135
 msgid "Logo Strip (one per line)"
 msgstr ""
 
-#: src/Config/Fields.php:141
+#: src/Config/Fields.php:134
 msgid "Logo Strip Label"
 msgstr ""
 
-#: src/Config/Fields.php:191
+#: src/Config/Fields.php:174
 msgid "Logout Redirect URL"
 msgstr ""
 
-#: src/Config/Fields.php:63
+#: src/Config/Fields.php:62
 msgid "Logout Slug"
 msgstr ""
 
-#: src/Config/Defaults.php:62
+#: src/Config/Defaults.php:59
 msgid "Make it strong and memorable."
 msgstr ""
 
-#: templates/admin/dashboard.php:68
+#: templates/admin/partials/dashboard-content.php:62
 msgid "Manage providers"
 msgstr ""
 
-#: src/Config/Fields.php:125
+#: src/Config/Fields.php:121
 msgid "Marketing Panel"
 msgstr ""
 
-#: src/Config/Fields.php:219
+#: src/Config/Fields.php:202
 msgid "Max Attempts"
 msgstr ""
 
@@ -609,19 +585,15 @@ msgstr ""
 msgid "Max Upload Size"
 msgstr ""
 
-#: src/Config/Fields.php:75
+#: src/Config/Fields.php:74
 msgid "Medium"
-msgstr ""
-
-#: src/Config/Defaults.php:69
-msgid "Membership, dues & giving — all in one place."
 msgstr ""
 
 #: src/Providers/Elementor/Widgets/AuthContainerWidget.php:69 src/Providers/Elementor/Widgets/BaseAuthWidget.php:57
 msgid "Minimal Mobile"
 msgstr ""
 
-#: src/Config/Fields.php:220
+#: src/Config/Fields.php:203
 msgid "Minimum Password Length"
 msgstr ""
 
@@ -633,31 +605,23 @@ msgstr ""
 msgid "New password"
 msgstr ""
 
-#: templates/admin/settings.php:87 templates/admin/tabs/system_status.php:19
+#: templates/admin/partials/settings-content.php:97 templates/admin/tabs/system_status.php:19
 msgid "Not configured"
 msgstr ""
 
-#: templates/admin/tabs/pages.php:46
+#: templates/admin/tabs/pages.php:47
 msgid "Not created"
 msgstr ""
 
-#: templates/admin/dashboard.php:95
-msgid "Off"
+#: src/Admin/AdminAjaxController.php:84
+msgid "Nothing to save."
 msgstr ""
 
-#: templates/admin/dashboard.php:95
-msgid "On"
-msgstr ""
-
-#: src/Config/Fields.php:172
+#: src/Config/Fields.php:155
 msgid "One per line: Label=URL"
 msgstr ""
 
-#: src/Config/Fields.php:150
-msgid "One per line: Title::Description::icon — icon is one of users, shield, sparkles."
-msgstr ""
-
-#: src/Config/Fields.php:196
+#: src/Config/Fields.php:179
 msgid "One per line: role=url — e.g. administrator=/wp-admin/, subscriber=/dashboard/. Takes priority over the Login Redirect URL above."
 msgstr ""
 
@@ -665,19 +629,19 @@ msgstr ""
 msgid "Outgoing Email (wp_mail)"
 msgstr ""
 
-#: src/Config/Fields.php:86
+#: src/Config/Fields.php:85
 msgid "Outline"
-msgstr ""
-
-#: src/Config/Fields.php:134
-msgid "Overlay Opacity (0-100)"
 msgstr ""
 
 #: src/Admin/PageTemplateMetaBox.php:52
 msgid "Overrides the site-wide template for any KMD Auth shortcode/block on this page only."
 msgstr ""
 
-#: templates/admin/dashboard.php:104
+#: templates/admin/partials/sidebar.php:16
+msgid "Overview"
+msgstr ""
+
+#: templates/admin/partials/dashboard-content.php:97
 msgid "PHP"
 msgstr ""
 
@@ -693,15 +657,15 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
-#: templates/admin/tabs/pages.php:29
+#: templates/admin/tabs/pages.php:30
 msgid "Page"
 msgstr ""
 
-#: src/Config/Fields.php:177
+#: src/Config/Fields.php:160
 msgid "Pages"
 msgstr ""
 
-#: templates/admin/tabs/pages.php:23
+#: templates/admin/tabs/pages.php:24
 msgid "Pages created."
 msgstr ""
 
@@ -723,10 +687,6 @@ msgstr ""
 
 #: src/Controllers/ResetPasswordController.php:51 src/Controllers/ResetPasswordController.php:52 src/Services/Auth/ValidationService.php:65
 msgid "Passwords do not match."
-msgstr ""
-
-#: src/Config/Defaults.php:71
-msgid "Pay dues, support campaigns, and stay in the loop with real-time notifications from your society."
 msgstr ""
 
 #: templates/admin/tabs/system_status.php:17
@@ -773,7 +733,7 @@ msgstr ""
 msgid "Please sign in with your email address."
 msgstr ""
 
-#: src/Config/Fields.php:206
+#: src/Config/Fields.php:189
 msgid "Popup Animation"
 msgstr ""
 
@@ -781,7 +741,7 @@ msgstr ""
 msgid "Pretty permalinks — required for /login style routes"
 msgstr ""
 
-#: templates/admin/dashboard.php:79
+#: templates/admin/partials/dashboard-content.php:73
 msgid "Quick Actions"
 msgstr ""
 
@@ -789,11 +749,11 @@ msgstr ""
 msgid "REST API"
 msgstr ""
 
-#: templates/admin/dashboard.php:106
+#: templates/admin/partials/dashboard-content.php:99
 msgid "Rate Limiting"
 msgstr ""
 
-#: src/Config/Fields.php:195
+#: src/Config/Fields.php:178
 msgid "Redirect By Role"
 msgstr ""
 
@@ -801,15 +761,15 @@ msgstr ""
 msgid "Redirect URL"
 msgstr ""
 
-#: src/Config/Fields.php:184
+#: src/Config/Fields.php:167
 msgid "Redirect wp-admin"
 msgstr ""
 
-#: src/Config/Fields.php:183
+#: src/Config/Fields.php:166
 msgid "Redirect wp-login.php"
 msgstr ""
 
-#: src/Config/Fields.php:181
+#: src/Config/Fields.php:164
 msgid "Redirects"
 msgstr ""
 
@@ -817,7 +777,7 @@ msgstr ""
 msgid "Register"
 msgstr ""
 
-#: src/Config/Fields.php:112
+#: src/Config/Fields.php:108
 msgid "Register Heading"
 msgstr ""
 
@@ -825,15 +785,15 @@ msgstr ""
 msgid "Register Page"
 msgstr ""
 
-#: src/Config/Fields.php:60
+#: src/Config/Fields.php:59
 msgid "Register Slug"
 msgstr ""
 
-#: src/Config/Fields.php:113
+#: src/Config/Fields.php:109
 msgid "Register Subheading"
 msgstr ""
 
-#: src/Config/Fields.php:39
+#: src/Config/Fields.php:38
 msgid "Registration Enabled"
 msgstr ""
 
@@ -841,7 +801,7 @@ msgstr ""
 msgid "Remember me"
 msgstr ""
 
-#: templates/admin/settings.php:76
+#: templates/admin/partials/settings-content.php:85
 msgid "Remove"
 msgstr ""
 
@@ -849,11 +809,11 @@ msgstr ""
 msgid "Request a new link"
 msgstr ""
 
-#: src/Config/Fields.php:221
+#: src/Config/Fields.php:204
 msgid "Require A Number"
 msgstr ""
 
-#: src/Config/Fields.php:222
+#: src/Config/Fields.php:205
 msgid "Require An Uppercase Letter"
 msgstr ""
 
@@ -861,19 +821,19 @@ msgstr ""
 msgid "Reset Everything"
 msgstr ""
 
-#: src/Config/Fields.php:121
+#: src/Config/Fields.php:117
 msgid "Reset Password Button Label"
 msgstr ""
 
-#: src/Config/Fields.php:116
+#: src/Config/Fields.php:112
 msgid "Reset Password Heading"
 msgstr ""
 
-#: src/Config/Fields.php:62
+#: src/Config/Fields.php:61
 msgid "Reset Password Slug"
 msgstr ""
 
-#: src/Config/Fields.php:117
+#: src/Config/Fields.php:113
 msgid "Reset Password Subheading"
 msgstr ""
 
@@ -881,7 +841,7 @@ msgstr ""
 msgid "Reset all KMD Auth settings to defaults? This cannot be undone."
 msgstr ""
 
-#: src/Config/Defaults.php:66 src/Core/AuthShell.php:67
+#: src/Config/Defaults.php:63 src/Core/AuthShell.php:67
 msgid "Reset password"
 msgstr ""
 
@@ -897,43 +857,47 @@ msgstr ""
 msgid "Restore settings from a previously exported JSON file. This overwrites current settings."
 msgstr ""
 
-#: src/Config/Fields.php:192
+#: src/Config/Fields.php:175
 msgid "Return To Previous Page After Login"
 msgstr ""
 
-#: src/Config/Fields.php:57
+#: src/Config/Fields.php:56
 msgid "Routing"
 msgstr ""
 
-#: src/Config/Fields.php:209
+#: templates/admin/partials/settings-content.php:141
+msgid "Save Changes"
+msgstr ""
+
+#: src/Config/Fields.php:192
 msgid "Scale"
 msgstr ""
 
-#: src/Config/Fields.php:216
+#: src/Config/Fields.php:199
 msgid "Security"
 msgstr ""
 
-#: src/Config/Fields.php:120
+#: src/Config/Fields.php:116
 msgid "Send Reset Link Button Label"
 msgstr ""
 
-#: src/Config/Defaults.php:65
+#: src/Config/Defaults.php:62
 msgid "Send reset link"
 msgstr ""
 
-#: src/Config/Fields.php:167
+#: src/Config/Fields.php:150
 msgid "Sender Email"
 msgstr ""
 
-#: src/Config/Fields.php:166
+#: src/Config/Fields.php:149
 msgid "Sender Name"
 msgstr ""
 
-#: templates/admin/dashboard.php:82
+#: templates/admin/partials/dashboard-content.php:76
 msgid "Set Up Branding"
 msgstr ""
 
-#: src/Config/Defaults.php:61
+#: src/Config/Defaults.php:58
 msgid "Set a new password"
 msgstr ""
 
@@ -949,7 +913,11 @@ msgstr ""
 msgid "Settings reset to defaults."
 msgstr ""
 
-#: templates/admin/dashboard.php:72
+#: src/Admin/AdminAjaxController.php:89
+msgid "Settings saved."
+msgstr ""
+
+#: templates/admin/partials/dashboard-content.php:66
 msgid "Setup Progress"
 msgstr ""
 
@@ -989,15 +957,15 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: src/Config/Fields.php:118
+#: src/Config/Fields.php:114
 msgid "Sign In Button Label"
 msgstr ""
 
-#: src/Config/Defaults.php:63 src/Core/AuthShell.php:65 src/Frontend/PopupManager.php:39
+#: src/Config/Defaults.php:60 src/Core/AuthShell.php:65 src/Frontend/PopupManager.php:39
 msgid "Sign in"
 msgstr ""
 
-#: src/Config/Defaults.php:56
+#: src/Config/Defaults.php:53
 msgid "Sign in to continue to your dashboard."
 msgstr ""
 
@@ -1005,55 +973,51 @@ msgstr ""
 msgid "Site Default"
 msgstr ""
 
-#: src/Config/Fields.php:210
+#: src/Config/Fields.php:193
 msgid "Slide"
 msgstr ""
 
-#: src/Config/Fields.php:149
-msgid "Slides"
-msgstr ""
-
-#: src/Config/Fields.php:74
+#: src/Config/Fields.php:73
 msgid "Small"
 msgstr ""
 
-#: src/Config/Fields.php:156 templates/admin/dashboard.php:66
+#: src/Config/Fields.php:139 templates/admin/partials/dashboard-content.php:60
 msgid "Social Login"
 msgstr ""
 
-#: src/Config/Fields.php:85
+#: src/Config/Fields.php:84
 msgid "Soft"
 msgstr ""
 
-#: src/Config/Fields.php:84
+#: src/Config/Fields.php:83
 msgid "Solid"
 msgstr ""
 
 #: src/Services/Auth/PasswordService.php:37
-msgid "Someone has requested a password reset for the account \\\"%1\\$s\\\" on %2\\$s.\\n\\nIf this was you, click the link below to choose a new password:\\n%3\\$s\\n\\nIf you didn't request this, you can safely ignore this email."
+msgid "Someone has requested a password reset for the account \"%1\\$s\" on %2\\$s.\\n\\nIf this was you, click the link below to choose a new password:\\n%3\\$s\\n\\nIf you didn't request this, you can safely ignore this email."
 msgstr ""
 
 #: src/Providers/Elementor/Widgets/AuthContainerWidget.php:67 src/Providers/Elementor/Widgets/BaseAuthWidget.php:55
 msgid "Split Screen"
 msgstr ""
 
-#: src/Config/Defaults.php:58
+#: src/Config/Defaults.php:55
 msgid "Start your journey in a few seconds."
 msgstr ""
 
-#: templates/admin/tabs/pages.php:30
+#: templates/admin/tabs/pages.php:31
 msgid "Status"
 msgstr ""
 
-#: templates/admin/settings.php:83
+#: templates/admin/partials/settings-content.php:93
 msgid "Status:"
 msgstr ""
 
-#: src/Config/Fields.php:128
+#: src/Config/Fields.php:124
 msgid "Subheading"
 msgstr ""
 
-#: src/Config/Fields.php:47
+#: src/Config/Fields.php:46
 msgid "Subscriber"
 msgstr ""
 
@@ -1061,19 +1025,23 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/Config/Fields.php:100
+#: src/Config/Fields.php:96
 msgid "Support Email"
 msgstr ""
 
-#: src/Config/Fields.php:101
+#: src/Config/Fields.php:97
 msgid "Support URL"
 msgstr ""
 
-#: templates/admin/dashboard.php:101
+#: templates/admin/partials/sidebar.php:20
+msgid "System"
+msgstr ""
+
+#: templates/admin/partials/dashboard-content.php:94
 msgid "System Health"
 msgstr ""
 
-#: src/Config/Fields.php:237
+#: src/Config/Fields.php:220
 msgid "System Status"
 msgstr ""
 
@@ -1081,39 +1049,35 @@ msgstr ""
 msgid "Template"
 msgstr ""
 
-#: src/Config/Fields.php:28 src/Templates/TemplateRegistry.php:32
-msgid "Template 1 — Modern Split Screen"
+#: src/Config/Fields.php:28 src/Templates/TemplateRegistry.php:31
+msgid "Template 1 — Split Testimonial"
 msgstr ""
 
-#: src/Config/Fields.php:29 src/Templates/TemplateRegistry.php:36
-msgid "Template 2 — Split Testimonial"
-msgstr ""
-
-#: src/Config/Fields.php:30 src/Templates/TemplateRegistry.php:40
-msgid "Template 3 — Aurora Serif"
+#: src/Config/Fields.php:29 src/Templates/TemplateRegistry.php:35
+msgid "Template 2 — Aurora Serif"
 msgstr ""
 
 #: src/Config/Fields.php:22
 msgid "Templates"
 msgstr ""
 
-#: templates/admin/settings.php:113
+#: templates/admin/partials/settings-content.php:126
 msgid "Test Configuration"
 msgstr ""
 
-#: src/Config/Fields.php:140
+#: src/Config/Fields.php:133
 msgid "Testimonial Avatar"
 msgstr ""
 
-#: src/Config/Fields.php:138
+#: src/Config/Fields.php:131
 msgid "Testimonial Name"
 msgstr ""
 
-#: src/Config/Fields.php:137
+#: src/Config/Fields.php:130
 msgid "Testimonial Quote"
 msgstr ""
 
-#: src/Config/Fields.php:139
+#: src/Config/Fields.php:132
 msgid "Testimonial Role"
 msgstr ""
 
@@ -1165,7 +1129,7 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: templates/admin/dashboard.php:55
+#: templates/admin/partials/dashboard-content.php:49
 msgid "Version"
 msgstr ""
 
@@ -1173,7 +1137,7 @@ msgstr ""
 msgid "Version %s"
 msgstr ""
 
-#: templates/admin/tabs/pages.php:53
+#: templates/admin/tabs/pages.php:54
 msgid "View"
 msgstr ""
 
@@ -1181,11 +1145,11 @@ msgstr ""
 msgid "Visibility"
 msgstr ""
 
-#: src/Config/Defaults.php:60
+#: src/Config/Defaults.php:57
 msgid "We will send you a reset link."
 msgstr ""
 
-#: src/Config/Defaults.php:55
+#: src/Config/Defaults.php:52
 msgid "Welcome back"
 msgstr ""
 
@@ -1193,7 +1157,7 @@ msgstr ""
 msgid "Welcome back!"
 msgstr ""
 
-#: templates/admin/dashboard.php:105
+#: templates/admin/partials/dashboard-content.php:98
 msgid "WordPress"
 msgstr ""
 
@@ -1201,11 +1165,11 @@ msgstr ""
 msgid "WordPress Version"
 msgstr ""
 
-#: src/Config/Fields.php:108
+#: src/Config/Fields.php:104
 msgid "Wording"
 msgstr ""
 
-#: src/Admin/ImportExportController.php:26 src/Admin/ImportExportController.php:42 src/Admin/ImportExportController.php:72 src/Admin/PagesController.php:20 src/Providers/Google/GoogleAuthController.php:110
+#: src/Admin/AdminAjaxController.php:32 src/Admin/AdminAjaxController.php:76 src/Admin/ImportExportController.php:26 src/Admin/ImportExportController.php:42 src/Admin/ImportExportController.php:72 src/Admin/PagesController.php:20 src/Providers/Google/GoogleAuthController.php:110
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -1213,7 +1177,7 @@ msgstr ""
 msgid "Your account has been created."
 msgstr ""
 
-#: templates/admin/dashboard.php:50
+#: templates/admin/dashboard.php:21
 msgid "Your authentication experience, at a glance."
 msgstr ""
 

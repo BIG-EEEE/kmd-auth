@@ -7,9 +7,9 @@ namespace KMDAuth\Templates;
 use KMDAuth\Settings\SettingsManager;
 
 /**
- * The three built-in authentication templates and the currently active
- * one. All three render through the exact same authentication engine —
- * only the markup in templates/layouts/*.php differs.
+ * The two built-in authentication templates and the currently active
+ * one. Both render through the exact same authentication engine — only
+ * the markup in templates/layouts/*.php differs.
  */
 final class TemplateRegistry {
 
@@ -18,9 +18,8 @@ final class TemplateRegistry {
 	 * without hardcoding the numbers into the slugs themselves.
 	 */
 	private const NUMERIC_ALIASES = [
-		'1' => 'split-screen',
-		'2' => 'split-testimonial',
-		'3' => 'split-aurora',
+		'1' => 'split-testimonial',
+		'2' => 'split-aurora',
 	];
 
 	/**
@@ -28,16 +27,12 @@ final class TemplateRegistry {
 	 */
 	public function all(): array {
 		return [
-			'split-screen'      => [
-				'label' => __( 'Template 1 — Modern Split Screen', 'kmd-auth' ),
-				'path'  => KMD_AUTH_PATH . 'templates/layouts/split-screen.php',
-			],
 			'split-testimonial' => [
-				'label' => __( 'Template 2 — Split Testimonial', 'kmd-auth' ),
+				'label' => __( 'Template 1 — Split Testimonial', 'kmd-auth' ),
 				'path'  => KMD_AUTH_PATH . 'templates/layouts/split-testimonial.php',
 			],
 			'split-aurora'      => [
-				'label' => __( 'Template 3 — Aurora Serif', 'kmd-auth' ),
+				'label' => __( 'Template 2 — Aurora Serif', 'kmd-auth' ),
 				'path'  => KMD_AUTH_PATH . 'templates/layouts/split-aurora.php',
 			],
 		];
@@ -47,7 +42,7 @@ final class TemplateRegistry {
 	 * @return array{label:string, path:string}
 	 */
 	public function active(): array {
-		return $this->get( (string) SettingsManager::get( 'templates', 'active_template', 'split-screen' ) );
+		return $this->get( (string) SettingsManager::get( 'templates', 'active_template', 'split-testimonial' ) );
 	}
 
 	/**
@@ -68,6 +63,6 @@ final class TemplateRegistry {
 
 		$templates = $this->all();
 
-		return $templates[ $key ] ?? $templates['split-screen'];
+		return $templates[ $key ] ?? $templates['split-testimonial'];
 	}
 }

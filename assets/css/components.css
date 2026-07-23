@@ -363,45 +363,6 @@ a.kmd-oauth-btn.is-loading {
 	color: var( --kmd-color-text );
 }
 
-/* Feature card / carousel */
-.kmd-feature-card {
-	color: var( --kmd-color-accent-contrast );
-}
-
-.kmd-feature-card__icon {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 40px;
-	height: 40px;
-	padding: var( --kmd-space-2 );
-	border-radius: var( --kmd-radius-md );
-	background: rgba( 255, 255, 255, 0.16 );
-	margin-bottom: var( --kmd-space-4 );
-}
-
-.kmd-feature-card__icon svg {
-	width: 100%;
-	height: 100%;
-}
-
-.kmd-feature-card__title {
-	font-size: var( --kmd-font-size-lg );
-	margin-bottom: var( --kmd-space-2 );
-}
-
-.kmd-feature-card__description {
-	opacity: 0.85;
-}
-
-.kmd-carousel__slide {
-	display: none;
-}
-
-.kmd-carousel__slide.is-active {
-	display: block;
-}
-
 /* Auth container (login/register/forgot tabs, no page reload) */
 .kmd-auth-container__tabs {
 	display: flex;

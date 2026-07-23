@@ -1,71 +1,9 @@
 /**
- * KMD Auth — The three built-in layout templates.
+ * KMD Auth — The two built-in layout templates.
  */
 
-/* Template 1: Modern Split Screen */
-.kmd-layout--split {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	min-height: 100vh;
-}
-
-.kmd-layout--split .kmd-layout__form-panel {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: var( --kmd-space-7 );
-}
-
-.kmd-layout--split .kmd-layout__form-inner {
-	width: 100%;
-	max-width: var( --kmd-form-panel-max );
-}
-
-.kmd-layout--split .kmd-layout__marketing-panel {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: var( --kmd-space-7 );
-	background: linear-gradient( 135deg, var( --kmd-color-accent ), var( --kmd-color-accent-hover ) );
-}
-
-.kmd-background-panel {
-	max-width: 420px;
-	color: var( --kmd-color-accent-contrast );
-}
-
-.kmd-marketing__intro {
-	margin-bottom: var( --kmd-space-6 );
-}
-
-.kmd-marketing__cta {
-	margin-top: var( --kmd-space-6 );
-	padding-top: var( --kmd-space-5 );
-	border-top: 1px solid rgba( 255, 255, 255, 0.16 );
-}
-
-.kmd-marketing__cta h3 {
-	font-size: var( --kmd-font-size-lg );
-	margin-bottom: var( --kmd-space-2 );
-}
-
-.kmd-marketing__cta p {
-	opacity: 0.85;
-	margin-bottom: var( --kmd-space-4 );
-}
-
-@media ( max-width: 960px ) {
-	.kmd-layout--split {
-		grid-template-columns: 1fr;
-	}
-
-	.kmd-layout--split .kmd-layout__marketing-panel {
-		display: none;
-	}
-}
-
 /*
- * Template 2: Split Testimonial — a literal port of an imported reference
+ * Template 1: Split Testimonial — a literal port of an imported reference
  * design ("SoftQA"). Colors/spacing/type below match the source exactly
  * (kept as oklch() to preserve its exact palette); only the copy is
  * dynamic (MarketingContent/Wording), and the form itself is the plugin's
@@ -278,7 +216,7 @@
 }
 
 /*
- * Template 3: Aurora Serif — a literal port of an imported reference
+ * Template 2: Aurora Serif — a literal port of an imported reference
  * design ("Cogie"): near-black card, animated aurora blur, serif quote on
  * the left; minimalist black/white serif-heading form on the right.
  */

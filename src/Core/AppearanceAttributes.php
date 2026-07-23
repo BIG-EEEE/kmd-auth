@@ -22,10 +22,6 @@ final class AppearanceAttributes {
 		'xl' => [ 'md' => '14px', 'lg' => '22px' ],
 	];
 
-	public function theme(): string {
-		return (bool) SettingsManager::get( 'appearance', 'dark_mode', false ) ? 'dark' : 'light';
-	}
-
 	public function animations_enabled(): bool {
 		return (bool) SettingsManager::get( 'appearance', 'animations', true );
 	}
@@ -54,16 +50,8 @@ final class AppearanceAttributes {
 		);
 	}
 
-	/**
-	 * Prefers the theme-matched light/dark logo when set; falls back to
-	 * the single default logo for backward compatibility with sites that
-	 * only ever configured that one field.
-	 */
 	public function logo_url(): string {
-		$themed_key = 'dark' === $this->theme() ? 'dark_logo_url' : 'light_logo_url';
-		$themed     = (string) SettingsManager::get( 'branding', $themed_key, '' );
-
-		return '' !== $themed ? $themed : (string) SettingsManager::get( 'branding', 'logo_url', '' );
+		return (string) SettingsManager::get( 'branding', 'logo_url', '' );
 	}
 
 	public function favicon_url(): string {

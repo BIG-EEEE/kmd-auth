@@ -29,12 +29,11 @@ final class AssetLoader implements Registrable {
 	];
 
 	private const SCRIPTS = [
-		'kmd-auth-app'   => [ 'app.js', [] ],
-		'kmd-auth-forms' => [ 'auth-forms.js', [ 'kmd-auth-app' ] ],
+		'kmd-auth-forms' => [ 'auth-forms.js', [] ],
 	];
 
 	/**
-	 * Templates 2 and 3 were adapted from reference designs that specify
+	 * Both templates were adapted from reference designs that specify
 	 * particular typefaces as part of their visual identity — loaded only
 	 * when that template is actually the active one.
 	 */
@@ -123,7 +122,7 @@ final class AssetLoader implements Registrable {
 	}
 
 	private function template_font_url(): string {
-		$active = (string) SettingsManager::get( 'templates', 'active_template', 'split-screen' );
+		$active = (string) SettingsManager::get( 'templates', 'active_template', 'split-testimonial' );
 
 		return self::TEMPLATE_FONTS[ $active ] ?? '';
 	}

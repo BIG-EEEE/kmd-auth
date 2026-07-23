@@ -32,7 +32,7 @@ final class AuthShell {
 		ob_start();
 		?>
 <!DOCTYPE html>
-<html <?php language_attributes(); ?> data-kmd-theme="<?php echo esc_attr( $this->appearance->theme() ); ?>" data-kmd-button-style="<?php echo esc_attr( $this->appearance->button_style() ); ?>" style="<?php echo esc_attr( $this->appearance->inline_style() ); ?>">
+<html <?php language_attributes(); ?> data-kmd-button-style="<?php echo esc_attr( $this->appearance->button_style() ); ?>" style="<?php echo esc_attr( $this->appearance->inline_style() ); ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">

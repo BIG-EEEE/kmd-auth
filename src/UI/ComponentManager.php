@@ -5,12 +5,9 @@ declare( strict_types = 1 );
 namespace KMDAuth\UI;
 
 use KMDAuth\Components\Alert;
-use KMDAuth\Components\BackgroundPanel;
 use KMDAuth\Components\Button;
 use KMDAuth\Components\Checkbox;
 use KMDAuth\Components\Divider;
-use KMDAuth\Components\FeatureCard;
-use KMDAuth\Components\FeatureCarousel;
 use KMDAuth\Components\FooterLinks;
 use KMDAuth\Components\Heading;
 use KMDAuth\Components\Logo;
@@ -44,9 +41,6 @@ final class ComponentManager {
 		$this->register( 'heading', new Heading() );
 		$this->register( 'subtitle', new Subtitle() );
 		$this->register( 'footer_links', new FooterLinks() );
-		$this->register( 'feature_card', new FeatureCard() );
-		$this->register( 'feature_carousel', new FeatureCarousel() );
-		$this->register( 'background_panel', new BackgroundPanel() );
 	}
 
 	public function register( string $name, Component $component ): void {

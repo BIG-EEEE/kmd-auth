@@ -13,7 +13,7 @@ use KMDAuth\Admin\SettingsPage;
 use KMDAuth\Templates\TemplateRegistry;
 
 $templates       = new TemplateRegistry();
-$active_template = $templates->get( (string) ( $values['templates']['active_template'] ?? 'split-screen' ) );
+$active_template = $templates->get( (string) ( $values['templates']['active_template'] ?? 'split-testimonial' ) );
 
 $providers = [
 	'google'   => __( 'Google', 'kmd-auth' ),
@@ -30,8 +30,8 @@ foreach ( $providers as $key => $label ) {
 }
 
 $setup_steps = [
-	'template'     => 'split-screen' !== ( $values['templates']['active_template'] ?? 'split-screen' ) || '' !== ( $values['marketing']['heading'] ?? '' ),
-	'branding'     => '' !== ( $values['branding']['logo_url'] ?? '' ) || '' !== ( $values['branding']['light_logo_url'] ?? '' ),
+	'template'     => '' !== ( $values['marketing']['heading'] ?? '' ) || '' !== ( $values['marketing']['testimonial_quote'] ?? '' ),
+	'branding'     => '' !== ( $values['branding']['logo_url'] ?? '' ),
 	'social_login' => $connected_count > 0,
 	'pages'        => (int) ( $values['pages']['login_page_id'] ?? 0 ) > 0,
 ];
@@ -86,7 +86,6 @@ if ( ! function_exists( 'kmd_dash_url' ) ) {
 			<tbody>
 				<tr><th><?php esc_html_e( 'Brand Name', 'kmd-auth' ); ?></th><td><?php echo esc_html( (string) ( $values['general']['brand_name'] ?? '' ) ); ?></td></tr>
 				<tr><th><?php esc_html_e( 'Accent Color', 'kmd-auth' ); ?></th><td><span class="kmd-dash-swatch" style="background:<?php echo esc_attr( (string) ( $values['appearance']['accent_color'] ?? '' ) ); ?>;"></span> <?php echo esc_html( (string) ( $values['appearance']['accent_color'] ?? '' ) ); ?></td></tr>
-				<tr><th><?php esc_html_e( 'Dark Mode', 'kmd-auth' ); ?></th><td><?php echo ! empty( $values['appearance']['dark_mode'] ) ? esc_html__( 'On', 'kmd-auth' ) : esc_html__( 'Off', 'kmd-auth' ); ?></td></tr>
 			</tbody>
 		</table>
 	</div>
