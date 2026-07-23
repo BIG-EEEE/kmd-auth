@@ -6,16 +6,17 @@ namespace KMDAuth\Controllers;
 
 use KMDAuth\Core\Registrable;
 use KMDAuth\Services\Auth\LoginService;
+use KMDAuth\Services\Auth\RedirectResolver;
 use KMDAuth\Services\Auth\SecurityService;
 use KMDAuth\Services\Auth\ValidationService;
-use KMDAuth\Settings\SettingsManager;
 
 final class LoginController extends AjaxController implements Registrable {
 
 	public function __construct(
 		SecurityService $security,
 		private readonly LoginService $login,
-		private readonly ValidationService $validation
+		private readonly ValidationService $validation,
+		private readonly RedirectResolver $redirects
 	) {
 		parent::__construct( $security );
 	}
@@ -40,18 +41,14 @@ final class LoginController extends AjaxController implements Registrable {
 
 		$this->security->clear_attempts( 'login' );
 
+		$requested = (string) ( $_POST['redirect_to'] ?? '' );
+		$referer   = (string) ( $_POST['referer'] ?? '' );
+
 		wp_send_json_success(
 			[
 				'message'  => __( 'Welcome back!', 'kmd-auth' ),
-				'redirect' => $this->redirect_url(),
+				'redirect' => $this->redirects->resolve( $result, $requested, $referer ),
 			]
 		);
-	}
-
-	private function redirect_url(): string {
-		$requested = (string) ( $_POST['redirect_to'] ?? '' );
-		$default   = (string) SettingsManager::get( 'redirects', 'login_redirect_url', admin_url() );
-
-		return $this->safe_redirect( $requested, $default );
 	}
 }

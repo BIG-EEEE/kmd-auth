@@ -22,6 +22,7 @@
 
 	/* Typography */
 	--kmd-font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+	--kmd-font-family-serif: Georgia, "Times New Roman", serif;
 	--kmd-font-size-xs: 0.75rem;
 	--kmd-font-size-sm: 0.875rem;
 	--kmd-font-size-md: 1rem;

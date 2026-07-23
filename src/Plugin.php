@@ -5,8 +5,13 @@ declare( strict_types = 1 );
 namespace KMDAuth;
 
 use KMDAuth\Admin\Assets as AdminAssets;
+use KMDAuth\Admin\AdminAjaxController;
+use KMDAuth\Admin\ImportExportController;
+use KMDAuth\Admin\PagesController;
+use KMDAuth\Admin\PageTemplateMetaBox;
 use KMDAuth\Admin\SettingsPage;
 use KMDAuth\Assets\AssetLoader;
+use KMDAuth\Blocks\BlockManager;
 use KMDAuth\Controllers\AuthPageController;
 use KMDAuth\Controllers\ForgotPasswordController;
 use KMDAuth\Controllers\LoginController;
@@ -16,8 +21,11 @@ use KMDAuth\Controllers\ResetPasswordController;
 use KMDAuth\Core\AppearanceAttributes;
 use KMDAuth\Core\AuthShell;
 use KMDAuth\Core\ThemeIsolation;
+use KMDAuth\Database\PageInstaller;
 use KMDAuth\Frontend\AuthApp;
+use KMDAuth\Frontend\PopupManager;
 use KMDAuth\Middleware\RedirectManager;
+use KMDAuth\Providers\Elementor\ElementorIntegration;
 use KMDAuth\Providers\Google\GoogleAuthController;
 use KMDAuth\Providers\Google\GoogleClient;
 use KMDAuth\Providers\Google\GoogleProvider;
@@ -26,6 +34,7 @@ use KMDAuth\Routing\Router;
 use KMDAuth\Routing\UrlManager;
 use KMDAuth\Services\Auth\LoginService;
 use KMDAuth\Services\Auth\PasswordService;
+use KMDAuth\Services\Auth\RedirectResolver;
 use KMDAuth\Services\Auth\RegistrationService;
 use KMDAuth\Services\Auth\SecurityService;
 use KMDAuth\Services\Auth\SessionService;
@@ -174,6 +183,45 @@ final class Plugin {
 		$c->set( AdminAssets::class, static fn (): AdminAssets => new AdminAssets() );
 
 		$this->register_auth_services();
+		$this->register_frontend_integrations();
+	}
+
+	private function register_frontend_integrations(): void {
+		$c = $this->container;
+
+		$c->set(
+			PopupManager::class,
+			static fn (): PopupManager => new PopupManager( $c->get( TemplateRenderer::class ) )
+		);
+
+		$c->set(
+			ElementorIntegration::class,
+			static fn (): ElementorIntegration => new ElementorIntegration( $c->get( ShortcodeManager::class ) )
+		);
+
+		$c->set(
+			BlockManager::class,
+			static fn (): BlockManager => new BlockManager( $c->get( ShortcodeManager::class ) )
+		);
+
+		$c->set( PageInstaller::class, static fn (): PageInstaller => new PageInstaller() );
+
+		$c->set(
+			PagesController::class,
+			static fn (): PagesController => new PagesController( $c->get( PageInstaller::class ) )
+		);
+
+		$c->set(
+			PageTemplateMetaBox::class,
+			static fn (): PageTemplateMetaBox => new PageTemplateMetaBox( $c->get( TemplateRegistry::class ) )
+		);
+
+		$c->set( ImportExportController::class, static fn (): ImportExportController => new ImportExportController() );
+
+		$c->set(
+			AdminAjaxController::class,
+			static fn (): AdminAjaxController => new AdminAjaxController( $c->get( SettingsManager::class ) )
+		);
 	}
 
 	private function register_auth_services(): void {
@@ -183,6 +231,7 @@ final class Plugin {
 		$c->set( SecurityService::class, static fn (): SecurityService => new SecurityService() );
 		$c->set( UserService::class, static fn (): UserService => new UserService() );
 		$c->set( SessionService::class, static fn (): SessionService => new SessionService() );
+		$c->set( RedirectResolver::class, static fn (): RedirectResolver => new RedirectResolver() );
 
 		$c->set(
 			LoginService::class,
@@ -210,7 +259,8 @@ final class Plugin {
 			static fn (): LoginController => new LoginController(
 				$c->get( SecurityService::class ),
 				$c->get( LoginService::class ),
-				$c->get( ValidationService::class )
+				$c->get( ValidationService::class ),
+				$c->get( RedirectResolver::class )
 			)
 		);
 
@@ -219,7 +269,8 @@ final class Plugin {
 			static fn (): RegisterController => new RegisterController(
 				$c->get( SecurityService::class ),
 				$c->get( RegistrationService::class ),
-				$c->get( ValidationService::class )
+				$c->get( ValidationService::class ),
+				$c->get( RedirectResolver::class )
 			)
 		);
 
@@ -260,7 +311,8 @@ final class Plugin {
 				$c->get( GoogleClient::class ),
 				$c->get( UserService::class ),
 				$c->get( SessionService::class ),
-				$c->get( UrlManager::class )
+				$c->get( UrlManager::class ),
+				$c->get( RedirectResolver::class )
 			)
 		);
 
@@ -294,10 +346,17 @@ final class Plugin {
 		$c->get( ForgotPasswordController::class )->register();
 		$c->get( ResetPasswordController::class )->register();
 		$c->get( GoogleAuthController::class )->register();
+		$c->get( PopupManager::class )->register();
+		$c->get( ElementorIntegration::class )->register();
+		$c->get( BlockManager::class )->register();
 
 		if ( is_admin() ) {
 			$c->get( SettingsPage::class )->register();
 			$c->get( AdminAssets::class )->register();
+			$c->get( PagesController::class )->register();
+			$c->get( PageTemplateMetaBox::class )->register();
+			$c->get( ImportExportController::class )->register();
+			$c->get( AdminAjaxController::class )->register();
 		}
 	}
 }

@@ -1,0 +1,45 @@
+/**
+ * KMD Auth — RTL overrides. Loaded only when `is_rtl()` is true (Arabic,
+ * Hebrew, Persian, etc. locales). Flips layout direction and the handful
+ * of icon positions that don't mirror automatically.
+ */
+
+body.kmd-auth,
+.kmd-auth--embedded {
+	direction: rtl;
+	text-align: right;
+}
+
+.kmd-layout--split,
+.kmd-layout--testimonial,
+.kmd-layout--aurora {
+	direction: rtl;
+}
+
+.kmd-form__row,
+.kmd-checkbox,
+.kmd-oauth-btn,
+.kmd-marketing__testimonial,
+.kmd-auth-container__tabs {
+	flex-direction: row-reverse;
+}
+
+.kmd-field--password .kmd-field__input {
+	padding-right: var( --kmd-space-4 );
+	padding-left: var( --kmd-space-7 );
+}
+
+.kmd-password-toggle {
+	right: auto;
+	left: var( --kmd-space-2 );
+}
+
+.kmd-auth-popup__close {
+	right: auto;
+	left: var( --kmd-space-3 );
+}
+
+.kmd-marketing__logos-label,
+.kmd-aurora__eyebrow {
+	flex-direction: row-reverse;
+}

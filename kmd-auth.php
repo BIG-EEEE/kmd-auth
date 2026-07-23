@@ -3,7 +3,7 @@
  * Plugin Name:       KMD Auth
  * Plugin URI:        https://kwesimooredigital.com/kmd-auth
  * Description:       A premium, SaaS-grade authentication experience for WordPress — replaces login, register, and password recovery with a beautiful, modular UI.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            KMD
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KMD_AUTH_VERSION', '0.1.0' );
+define( 'KMD_AUTH_VERSION', '1.0.0' );
 define( 'KMD_AUTH_FILE', __FILE__ );
 define( 'KMD_AUTH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KMD_AUTH_URL', plugin_dir_url( __FILE__ ) );

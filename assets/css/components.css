@@ -401,3 +401,27 @@ a.kmd-oauth-btn.is-loading {
 .kmd-carousel__slide.is-active {
 	display: block;
 }
+
+/* Auth container (login/register/forgot tabs, no page reload) */
+.kmd-auth-container__tabs {
+	display: flex;
+	gap: var( --kmd-space-2 );
+	margin-bottom: var( --kmd-space-5 );
+	border-bottom: 1px solid var( --kmd-color-border );
+}
+
+.kmd-auth-container__tab {
+	padding: var( --kmd-space-2 ) var( --kmd-space-3 );
+	font-weight: var( --kmd-font-weight-medium );
+	color: var( --kmd-color-text-muted );
+	border-bottom: 2px solid transparent;
+}
+
+.kmd-auth-container__tab.is-active {
+	color: var( --kmd-color-accent );
+	border-bottom-color: var( --kmd-color-accent );
+}
+
+.kmd-auth-container__panel[hidden] {
+	display: none;
+}

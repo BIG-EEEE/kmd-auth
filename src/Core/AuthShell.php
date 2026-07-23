@@ -19,7 +19,15 @@ final class AuthShell {
 	) {}
 
 	public function document( string $form, string $content ): string {
+		/**
+		 * Fires before a virtual auth route renders its document.
+		 *
+		 * @param string $form One of login, register, forgot-password, reset-password.
+		 */
+		do_action( 'kmd_auth_before_render', $form );
+
 		$body_class = 'kmd-auth kmd-auth--' . $form . ( $this->appearance->animations_enabled() ? '' : ' kmd-auth--no-animations' );
+		$favicon    = $this->appearance->favicon_url();
 
 		ob_start();
 		?>
@@ -29,6 +37,9 @@ final class AuthShell {
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?php echo esc_html( $this->title( $form ) ); ?></title>
+<?php if ( '' !== $favicon ) : ?>
+<link rel="icon" href="<?php echo esc_url( $favicon ); ?>">
+<?php endif; ?>
 <?php echo $this->assets->head_markup(); // phpcs:ignore -- pre-escaped style tags ?>
 </head>
 <body class="<?php echo esc_attr( $body_class ); ?>">
@@ -37,7 +48,16 @@ final class AuthShell {
 </body>
 </html>
 		<?php
-		return (string) ob_get_clean();
+		$html = (string) ob_get_clean();
+
+		/**
+		 * Fires after a virtual auth route's document has been assembled.
+		 *
+		 * @param string $form One of login, register, forgot-password, reset-password.
+		 */
+		do_action( 'kmd_auth_after_render', $form );
+
+		return $html;
 	}
 
 	private function title( string $form ): string {

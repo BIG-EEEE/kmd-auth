@@ -1,6 +1,6 @@
 <?php
 /**
- * Template 1 — Split Screen (SocietyHub Pro style). The default template.
+ * Template 1 — Modern Split Screen. The default template.
  *
  * @var string $form
  * @var \KMDAuth\UI\ComponentManager $components
@@ -12,33 +12,55 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use KMDAuth\Models\FeatureSlide;
+use KMDAuth\Core\AppearanceAttributes;
+use KMDAuth\Core\MarketingContent;
+use KMDAuth\Core\Wording;
 
-$copy = [
-	'login'           => [ 'title' => __( 'Welcome back', 'kmd-auth' ), 'subtitle' => __( 'Sign in to continue to your dashboard.', 'kmd-auth' ) ],
-	'register'        => [ 'title' => __( 'Create your account', 'kmd-auth' ), 'subtitle' => __( 'Start your journey in a few seconds.', 'kmd-auth' ) ],
-	'forgot-password' => [ 'title' => __( 'Forgot your password?', 'kmd-auth' ), 'subtitle' => __( 'We will send you a reset link.', 'kmd-auth' ) ],
-	'reset-password'  => [ 'title' => __( 'Set a new password', 'kmd-auth' ), 'subtitle' => __( 'Make it strong and memorable.', 'kmd-auth' ) ],
-];
-$text = $copy[ $form ] ?? $copy['login'];
-
-$slides = [
-	new FeatureSlide( __( 'Built for teams', 'kmd-auth' ), __( 'Everything your community needs in one place.', 'kmd-auth' ), 'users' ),
-	new FeatureSlide( __( 'Secure by default', 'kmd-auth' ), __( 'Enterprise-grade authentication out of the box.', 'kmd-auth' ), 'shield' ),
-	new FeatureSlide( __( 'Beautiful by design', 'kmd-auth' ), __( 'A premium experience your members will love.', 'kmd-auth' ), 'sparkles' ),
-];
+$text      = ( new Wording() )->for_form( $form );
+$marketing = ( new MarketingContent() )->get();
 ?>
 <div class="kmd-layout kmd-layout--split">
 	<div class="kmd-layout__form-panel">
 		<div class="kmd-layout__form-inner">
-			<?php echo $components->render( 'logo', [ 'url' => ( new \KMDAuth\Core\AppearanceAttributes() )->logo_url() ] ); ?>
-			<?php echo $components->render( 'heading', [ 'text' => $text['title'], 'level' => 1 ] ); ?>
-			<?php echo $components->render( 'subtitle', [ 'text' => $text['subtitle'] ] ); ?>
+			<?php echo $components->render( 'logo', [ 'url' => ( new AppearanceAttributes() )->logo_url() ] ); ?>
+			<?php echo $components->render( 'heading', [ 'text' => $text['heading'], 'level' => 1 ] ); ?>
+			<?php echo $components->render( 'subtitle', [ 'text' => $text['subheading'] ] ); ?>
 
 			<?php include KMD_AUTH_PATH . 'templates/partials/auth-form.php'; ?>
 		</div>
 	</div>
 	<div class="kmd-layout__marketing-panel">
-		<?php echo $components->render( 'background_panel', [ 'content' => $components->render( 'feature_carousel', [ 'slides' => $slides ] ) ] ); ?>
+		<?php
+		$panel_content = '';
+
+		if ( '' !== $marketing['heading'] || '' !== $marketing['description'] ) {
+			$panel_content .= '<div class="kmd-marketing__intro">';
+
+			if ( '' !== $marketing['heading'] ) {
+				$panel_content .= $components->render( 'heading', [ 'text' => $marketing['heading'], 'level' => 2 ] );
+			}
+
+			if ( '' !== $marketing['description'] ) {
+				$panel_content .= $components->render( 'subtitle', [ 'text' => $marketing['description'] ] );
+			}
+
+			$panel_content .= '</div>';
+		}
+
+		$panel_content .= $components->render( 'feature_carousel', [ 'slides' => $marketing['slides'] ] );
+
+		if ( '' !== $marketing['cta']['title'] ) {
+			$panel_content .= sprintf(
+				'<div class="kmd-marketing__cta"><h3>%1$s</h3><p>%2$s</p>%3$s</div>',
+				esc_html( $marketing['cta']['title'] ),
+				esc_html( $marketing['cta']['description'] ),
+				'' !== $marketing['cta']['button_text']
+					? sprintf( '<a class="kmd-btn kmd-btn--secondary" href="%1$s">%2$s</a>', esc_url( $marketing['cta']['button_link'] ), esc_html( $marketing['cta']['button_text'] ) )
+					: ''
+			);
+		}
+
+		echo $components->render( 'background_panel', [ 'content' => $panel_content ] ); // phpcs:ignore -- built entirely from already-escaped component output above
+		?>
 	</div>
 </div>

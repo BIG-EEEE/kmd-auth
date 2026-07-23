@@ -156,9 +156,34 @@
 		} );
 	}
 
+	/**
+	 * Generic tab switcher for any "auth container" — a wrapper with
+	 * [data-kmd-auth-container] holding [data-kmd-auth-switch] buttons and
+	 * matching [data-kmd-auth-panel] panels. Used by the Elementor "KMD
+	 * Auth Container" widget; reusable anywhere the same markup appears.
+	 */
+	function initAuthContainers( scope ) {
+		scope.querySelectorAll( '[data-kmd-auth-container]' ).forEach( function ( container ) {
+			container.querySelectorAll( '[data-kmd-auth-switch]' ).forEach( function ( tab ) {
+				tab.addEventListener( 'click', function () {
+					var target = tab.getAttribute( 'data-kmd-auth-switch' );
+
+					container.querySelectorAll( '[data-kmd-auth-switch]' ).forEach( function ( t ) {
+						t.classList.toggle( 'is-active', t === tab );
+					} );
+
+					container.querySelectorAll( '[data-kmd-auth-panel]' ).forEach( function ( panel ) {
+						panel.hidden = panel.getAttribute( 'data-kmd-auth-panel' ) !== target;
+					} );
+				} );
+			} );
+		} );
+	}
+
 	function init() {
 		initPasswordToggles( document );
 		initOAuthButtons( document );
+		initAuthContainers( document );
 		document.querySelectorAll( '.kmd-form[data-kmd-auth-form]' ).forEach( bindForm );
 	}
 

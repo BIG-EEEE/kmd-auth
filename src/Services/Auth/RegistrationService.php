@@ -25,6 +25,13 @@ final class RegistrationService {
 	 * @return WP_User|WP_Error
 	 */
 	public function register( array $data ) {
+		/**
+		 * Fires before registration data is validated.
+		 *
+		 * @param array<string, mixed> $data Raw (already-sanitized) submitted fields.
+		 */
+		do_action( 'kmd_auth_before_register', $data );
+
 		if ( ! (bool) SettingsManager::get( 'general', 'registration_enabled', true ) ) {
 			return new WP_Error( 'registration_disabled', __( 'New account registration is currently closed.', 'kmd-auth' ) );
 		}
@@ -72,6 +79,13 @@ final class RegistrationService {
 		if ( (bool) SettingsManager::get( 'general', 'auto_login_after_register', true ) ) {
 			$this->sessions->establish( $user );
 		}
+
+		/**
+		 * Fires after a new account has been created.
+		 *
+		 * @param WP_User $user The newly created user.
+		 */
+		do_action( 'kmd_auth_after_register', $user );
 
 		return $user;
 	}

@@ -5,6 +5,7 @@ declare( strict_types = 1 );
 namespace KMDAuth\Providers\Google;
 
 use KMDAuth\Routing\UrlManager;
+use KMDAuth\Services\Auth\RedirectResolver;
 use KMDAuth\Services\Auth\SessionService;
 use KMDAuth\Services\Auth\UserService;
 use KMDAuth\Settings\SettingsManager;
@@ -36,7 +37,8 @@ final class GoogleAuthController {
 		private readonly GoogleClient $client,
 		private readonly UserService $users,
 		private readonly SessionService $sessions,
-		private readonly UrlManager $urls
+		private readonly UrlManager $urls,
+		private readonly RedirectResolver $redirects
 	) {}
 
 	public function register(): void {
@@ -98,9 +100,8 @@ final class GoogleAuthController {
 		$this->sessions->establish( $user );
 
 		$requested = (string) ( $state_data['redirect_to'] ?? '' );
-		$default   = (string) SettingsManager::get( 'redirects', 'login_redirect_url', admin_url() );
 
-		wp_safe_redirect( '' !== $requested ? wp_validate_redirect( $requested, $default ) : $default );
+		wp_safe_redirect( $this->redirects->resolve( $user, $requested ) );
 		exit;
 	}
 

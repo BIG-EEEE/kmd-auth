@@ -23,6 +23,13 @@ final class LoginService {
 	public function attempt( string $login, string $password, bool $remember ) {
 		$login = trim( $login );
 
+		/**
+		 * Fires before a login attempt is validated.
+		 *
+		 * @param string $login The submitted username or email.
+		 */
+		do_action( 'kmd_auth_before_login', $login );
+
 		if ( '' === $login ) {
 			return new WP_Error( 'empty_username', __( 'Please enter your email or username.', 'kmd-auth' ) );
 		}
@@ -61,6 +68,13 @@ final class LoginService {
 		}
 
 		$this->sessions->establish( $result );
+
+		/**
+		 * Fires after a successful login, once the session is established.
+		 *
+		 * @param WP_User $result The user who just signed in.
+		 */
+		do_action( 'kmd_auth_after_login', $result );
 
 		return $result;
 	}

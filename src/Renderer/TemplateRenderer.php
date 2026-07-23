@@ -20,8 +20,15 @@ final class TemplateRenderer {
 		private readonly ComponentManager $components
 	) {}
 
-	public function render( string $form ): string {
-		$layout = $this->templates->active();
+	/**
+	 * @param string $template_override Explicit template key (e.g. from a
+	 *   shortcode/widget/block attribute), bypassing the global appearance
+	 *   setting. Empty string means "use the site's configured template."
+	 */
+	public function render( string $form, string $template_override = '' ): string {
+		$layout = '' !== $template_override
+			? $this->templates->get( $template_override )
+			: $this->templates->active();
 
 		return View::render(
 			$layout['path'],

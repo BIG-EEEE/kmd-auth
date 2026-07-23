@@ -47,6 +47,23 @@ final class SettingsManager implements Registrable {
 	}
 
 	/**
+	 * Merges, sanitizes, and persists a submitted section — the same
+	 * merge-onto-existing logic `sanitize()` uses for the classic
+	 * options.php flow, exposed directly for the AJAX save path so both
+	 * ways of saving settings share one implementation.
+	 *
+	 * @param array<string, mixed> $submitted Only the section(s) being saved.
+	 * @return array<string, mixed> The full, merged settings.
+	 */
+	public function save( array $submitted ): array {
+		$merged = $this->sanitize( $submitted );
+
+		update_option( self::OPTION_KEY, $merged );
+
+		return $merged;
+	}
+
+	/**
 	 * @return array<string, mixed>
 	 */
 	public static function all(): array {

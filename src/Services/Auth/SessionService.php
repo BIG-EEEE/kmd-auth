@@ -18,7 +18,23 @@ final class SessionService {
 	}
 
 	public function logout(): void {
+		$user = $this->current();
+
+		/**
+		 * Fires before the current user is logged out.
+		 *
+		 * @param WP_User|null $user The user being logged out, if any.
+		 */
+		do_action( 'kmd_auth_before_logout', $user );
+
 		wp_logout();
+
+		/**
+		 * Fires after logout.
+		 *
+		 * @param WP_User|null $user The user who was just logged out, if any.
+		 */
+		do_action( 'kmd_auth_after_logout', $user );
 	}
 
 	public function current(): ?WP_User {

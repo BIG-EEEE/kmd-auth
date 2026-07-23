@@ -1,0 +1,1235 @@
+# Copyright (C) 2026 KMD
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: KMD Auth 1.0.0\n"
+"Report-Msgid-Bugs-To: https://kwesimooredigital.com\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: kmd-auth\n"
+
+#: templates/admin/dashboard.php:67
+msgid "%d connected"
+msgstr ""
+
+#: templates/admin/tabs/about.php:17
+msgid "A premium, SaaS-grade authentication experience for WordPress — native login, registration, password recovery, Google sign-in, and full builder integration (Elementor, Gutenberg, shortcodes, popups)."
+msgstr ""
+
+#: src/Config/Fields.php:245 templates/admin/dashboard.php:118
+msgid "About"
+msgstr ""
+
+#: src/Config/Fields.php:69 templates/admin/dashboard.php:94
+msgid "Accent Color"
+msgstr ""
+
+#: src/Core/AuthShell.php:71
+msgid "Account"
+msgstr ""
+
+#: templates/admin/dashboard.php:60
+msgid "Active Template"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:16
+msgid "Active Theme"
+msgstr ""
+
+#: src/Config/Fields.php:51
+msgid "Administrator"
+msgstr ""
+
+#: src/Config/Fields.php:187
+msgid "Administrator Emergency Bypass"
+msgstr ""
+
+#: src/Config/Fields.php:226
+msgid "Advanced"
+msgstr ""
+
+#: src/Config/Fields.php:40
+msgid "Allow Username Login"
+msgstr ""
+
+#: templates/partials/auth-form.php:53
+msgid "Already have an account? Sign in"
+msgstr ""
+
+#: src/Config/Fields.php:67
+msgid "Appearance"
+msgstr ""
+
+#: src/Config/Fields.php:160 templates/admin/dashboard.php:21
+msgid "Apple"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/BaseAuthWidget.php:95
+msgid "Auth Card"
+msgstr ""
+
+#: src/Config/Fields.php:36
+msgid "Authentication"
+msgstr ""
+
+#: src/Config/Fields.php:26
+msgid "Authentication Template"
+msgstr ""
+
+#: src/Config/Fields.php:49
+msgid "Author"
+msgstr ""
+
+#: src/Config/Fields.php:41
+msgid "Auto Login After Registration"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:18 templates/admin/tabs/system_status.php:20
+msgid "Available"
+msgstr ""
+
+#: templates/partials/auth-form.php:61
+msgid "Back to sign in"
+msgstr ""
+
+#: src/Config/Fields.php:131
+msgid "Background Color"
+msgstr ""
+
+#: src/Config/Fields.php:130
+msgid "Background Image"
+msgstr ""
+
+#: src/Config/Fields.php:72
+msgid "Border Radius"
+msgstr ""
+
+#: src/Config/Fields.php:38 templates/admin/dashboard.php:93
+msgid "Brand Name"
+msgstr ""
+
+#: templates/admin/dashboard.php:90
+msgid "Brand Overview"
+msgstr ""
+
+#: src/Config/Fields.php:94
+msgid "Branding"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/BaseAuthWidget.php:132
+msgid "Button"
+msgstr ""
+
+#: src/Config/Fields.php:82
+msgid "Button Style"
+msgstr ""
+
+#: templates/admin/settings.php:100
+msgid "Button label override (optional)"
+msgstr ""
+
+#: src/Config/Fields.php:146
+msgid "CTA Button Link"
+msgstr ""
+
+#: src/Config/Fields.php:145
+msgid "CTA Button Text"
+msgstr ""
+
+#: src/Config/Fields.php:144
+msgid "CTA Description"
+msgstr ""
+
+#: src/Config/Fields.php:143
+msgid "CTA Title"
+msgstr ""
+
+#: templates/admin/dashboard.php:62
+msgid "Change template"
+msgstr ""
+
+#: templates/admin/settings.php:75
+msgid "Choose Image"
+msgstr ""
+
+#: templates/admin/dashboard.php:81
+msgid "Choose a Template"
+msgstr ""
+
+#: templates/admin/settings.php:96
+msgid "Client ID"
+msgstr ""
+
+#: src/Providers/Google/GoogleAuthController.php:120
+msgid "Client ID and Client Secret are both required."
+msgstr ""
+
+#: templates/admin/settings.php:98
+msgid "Client Secret"
+msgstr ""
+
+#: src/Frontend/PopupManager.php:40
+msgid "Close"
+msgstr ""
+
+#: src/Providers/Google/GoogleAuthController.php:135
+msgid "Configuration looks good — Google's OAuth endpoints are reachable and your Client ID is well-formed. The full round trip is only confirmed on first real sign-in."
+msgstr ""
+
+#: templates/partials/auth-form.php:49 templates/partials/auth-form.php:77
+msgid "Confirm password"
+msgstr ""
+
+#: templates/admin/dashboard.php:83
+msgid "Connect Google"
+msgstr ""
+
+#: templates/admin/settings.php:85 templates/admin/tabs/system_status.php:19
+msgid "Connected"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:42 src/Providers/Elementor/Widgets/BaseAuthWidget.php:44
+msgid "Content"
+msgstr ""
+
+#: src/Components/OAuthButton.php:21 templates/partials/oauth-buttons.php:35
+msgid "Continue with %s"
+msgstr ""
+
+#: src/Config/Fields.php:48
+msgid "Contributor"
+msgstr ""
+
+#: src/Config/Fields.php:104
+msgid "Copyright Text"
+msgstr ""
+
+#: src/Providers/Google/GoogleAuthController.php:130
+msgid "Could not reach Google. Check your server's outbound connectivity."
+msgstr ""
+
+#: src/Providers/Google/GoogleClient.php:99
+msgid "Could not reach Google. Please try again."
+msgstr ""
+
+#: templates/admin/tabs/pages.php:64
+msgid "Create / Refresh Pages"
+msgstr ""
+
+#: src/Config/Fields.php:119
+msgid "Create Account Button Label"
+msgstr ""
+
+#: templates/admin/dashboard.php:84
+msgid "Create Pages"
+msgstr ""
+
+#: src/Config/Defaults.php:64 src/Core/AuthShell.php:66
+msgid "Create account"
+msgstr ""
+
+#: templates/partials/auth-form.php:39
+msgid "Create an account"
+msgstr ""
+
+#: src/Config/Defaults.php:57
+msgid "Create your account"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:44
+msgid "Created"
+msgstr ""
+
+#: src/Config/Fields.php:89 templates/admin/dashboard.php:95
+msgid "Dark Mode"
+msgstr ""
+
+#: src/Config/Fields.php:98
+msgid "Dark-Background Logo"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:42 src/Admin/SettingsPage.php:43
+msgid "Dashboard"
+msgstr ""
+
+#: src/Config/Fields.php:228
+msgid "Debug Mode"
+msgstr ""
+
+#: src/Config/Fields.php:45
+msgid "Default Role For New Users"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:48
+msgid "Default Tab"
+msgstr ""
+
+#: src/Config/Fields.php:129
+msgid "Description"
+msgstr ""
+
+#: templates/admin/tabs/documentation.php:17
+msgid "Developer hooks/filters and the KMD_Auth API class are documented in docs/HOOKS.md inside the plugin folder."
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:27
+msgid "Diagnostics"
+msgstr ""
+
+#: templates/admin/dashboard.php:106
+msgid "Disabled"
+msgstr ""
+
+#: templates/admin/settings.php:103
+msgid "Display order:"
+msgstr ""
+
+#: src/Config/Fields.php:241 templates/admin/dashboard.php:116 templates/admin/tabs/documentation.php:13
+msgid "Documentation"
+msgstr ""
+
+#: templates/admin/dashboard.php:114
+msgid "Documentation & Links"
+msgstr ""
+
+#: src/Config/Fields.php:102
+msgid "Documentation URL"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:26
+msgid "Download Export"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:22
+msgid "Download every KMD Auth setting — branding, templates, colors, typography, emails, social login, redirects — as a single JSON file."
+msgstr ""
+
+#: templates/admin/tabs/pages.php:51
+msgid "Edit"
+msgstr ""
+
+#: src/Config/Fields.php:50
+msgid "Editor"
+msgstr ""
+
+#: templates/admin/tabs/documentation.php:15
+msgid "Elementor: drag in \"KMD Login Form\", \"KMD Register Form\", \"KMD Forgot Password\", or \"KMD Auth Container\" from the KMD Auth widget category."
+msgstr ""
+
+#: templates/partials/auth-form.php:30 templates/partials/auth-form.php:47 templates/partials/auth-form.php:58
+msgid "Email"
+msgstr ""
+
+#: src/Config/Fields.php:171
+msgid "Email Footer Links"
+msgstr ""
+
+#: src/Config/Fields.php:168
+msgid "Email Footer Text"
+msgstr ""
+
+#: src/Config/Fields.php:164
+msgid "Emails"
+msgstr ""
+
+#: src/Config/Fields.php:90
+msgid "Enable Animations"
+msgstr ""
+
+#: src/Config/Fields.php:203
+msgid "Enable Auth Popup"
+msgstr ""
+
+#: src/Config/Fields.php:218
+msgid "Enable Rate Limiting"
+msgstr ""
+
+#: templates/admin/dashboard.php:106 templates/admin/settings.php:46 templates/admin/settings.php:93
+msgid "Enabled"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:21
+msgid "Export"
+msgstr ""
+
+#: src/Config/Fields.php:77
+msgid "Extra Large"
+msgstr ""
+
+#: src/Config/Fields.php:159 templates/admin/dashboard.php:20
+msgid "Facebook"
+msgstr ""
+
+#: src/Config/Fields.php:208
+msgid "Fade"
+msgstr ""
+
+#: src/Config/Fields.php:99
+msgid "Favicon"
+msgstr ""
+
+#: src/Config/Fields.php:103 src/Config/Fields.php:152
+msgid "Footer Text"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:54
+msgid "Forgot Password"
+msgstr ""
+
+#: src/Config/Fields.php:114
+msgid "Forgot Password Heading"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:17
+msgid "Forgot Password Page"
+msgstr ""
+
+#: src/Config/Fields.php:61
+msgid "Forgot Password Slug"
+msgstr ""
+
+#: src/Config/Fields.php:115
+msgid "Forgot Password Subheading"
+msgstr ""
+
+#: templates/partials/auth-form.php:34
+msgid "Forgot password?"
+msgstr ""
+
+#: src/Config/Defaults.php:59
+msgid "Forgot your password?"
+msgstr ""
+
+#: src/Config/Fields.php:201
+msgid "Frontend Integration"
+msgstr ""
+
+#: templates/admin/tabs/documentation.php:19
+msgid "Full Documentation"
+msgstr ""
+
+#: templates/admin/dashboard.php:109
+msgid "Full diagnostics"
+msgstr ""
+
+#: templates/partials/auth-form.php:45
+msgid "Full name"
+msgstr ""
+
+#: src/Config/Fields.php:42
+msgid "Generate Username From Email"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:68 src/Providers/Elementor/Widgets/BaseAuthWidget.php:56
+msgid "Glass Card"
+msgstr ""
+
+#: src/Config/Fields.php:158 src/Providers/Google/GoogleProvider.php:28 templates/admin/dashboard.php:19
+msgid "Google"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:19
+msgid "Google OAuth"
+msgstr ""
+
+#: templates/admin/settings.php:108
+msgid "Google OAuth Callback URL"
+msgstr ""
+
+#: src/Providers/Google/GoogleClient.php:106
+msgid "Google rejected the request."
+msgstr ""
+
+#: src/Providers/Google/GoogleAuthController.php:209
+msgid "Google sign-in failed. Please try again."
+msgstr ""
+
+#: src/Config/Fields.php:133
+msgid "Gradient End"
+msgstr ""
+
+#: src/Config/Fields.php:132
+msgid "Gradient Start"
+msgstr ""
+
+#: templates/admin/tabs/documentation.php:16
+msgid "Gutenberg: insert the \"KMD Login\", \"KMD Register\", or \"KMD Auth\" block."
+msgstr ""
+
+#: src/Config/Fields.php:127
+msgid "Heading"
+msgstr ""
+
+#: src/Config/Fields.php:136
+msgid "Hero Image"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/BaseAuthWidget.php:85
+msgid "Hide"
+msgstr ""
+
+#: src/Config/Fields.php:229
+msgid "Hide KMD Branding (White Label)"
+msgstr ""
+
+#: src/Controllers/ForgotPasswordController.php:43
+msgid "If an account exists for that email, a password reset link has been sent."
+msgstr ""
+
+#: src/Config/Fields.php:135
+msgid "Illustration Image"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:31
+msgid "Import"
+msgstr ""
+
+#: src/Config/Fields.php:233 templates/admin/dashboard.php:117
+msgid "Import / Export"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:37
+msgid "Import Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:31 src/Admin/SettingsPage.php:32 src/Providers/Elementor/ElementorIntegration.php:38 templates/admin/dashboard.php:49 templates/admin/tabs/about.php:9
+msgid "KMD Auth"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:28
+msgid "KMD Auth Container"
+msgstr ""
+
+#: src/Admin/PageTemplateMetaBox.php:32 src/Admin/PageTemplateMetaBox.php:45
+msgid "KMD Auth Template"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:23
+msgid "KMD Auth Version"
+msgstr ""
+
+#: kmd-auth.php:37
+msgid "KMD Auth cannot start: run \"composer install\" inside the plugin folder."
+msgstr ""
+
+#: templates/admin/tabs/pages.php:20
+msgid "KMD Auth works without any pages — /login, /register, etc. are virtual routes handled directly by the plugin. Create real WordPress pages here only if you want to edit the auth screens with a page builder like Elementor, which needs an actual page to attach to."
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/ForgotPasswordWidget.php:14
+msgid "KMD Forgot Password"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/LoginWidget.php:14
+msgid "KMD Login Form"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/RegisterWidget.php:14
+msgid "KMD Register Form"
+msgstr ""
+
+#: src/Config/Fields.php:188
+msgid "Keeps wp-login.php reachable for administrators even when the redirects above are on — prevents a misconfiguration from locking everyone out."
+msgstr ""
+
+#: src/Config/Fields.php:76
+msgid "Large"
+msgstr ""
+
+#: src/Config/Fields.php:97
+msgid "Light-Background Logo"
+msgstr ""
+
+#: src/Shortcodes/ShortcodeManager.php:98
+msgid "Log out"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:52
+msgid "Login"
+msgstr ""
+
+#: src/Config/Fields.php:110
+msgid "Login Heading"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:15
+msgid "Login Page"
+msgstr ""
+
+#: src/Config/Fields.php:190
+msgid "Login Redirect URL"
+msgstr ""
+
+#: src/Config/Fields.php:59
+msgid "Login Slug"
+msgstr ""
+
+#: src/Config/Fields.php:111
+msgid "Login Subheading"
+msgstr ""
+
+#: src/Config/Fields.php:96
+msgid "Logo (default)"
+msgstr ""
+
+#: src/Config/Fields.php:142
+msgid "Logo Strip (one per line)"
+msgstr ""
+
+#: src/Config/Fields.php:141
+msgid "Logo Strip Label"
+msgstr ""
+
+#: src/Config/Fields.php:191
+msgid "Logout Redirect URL"
+msgstr ""
+
+#: src/Config/Fields.php:63
+msgid "Logout Slug"
+msgstr ""
+
+#: src/Config/Defaults.php:62
+msgid "Make it strong and memorable."
+msgstr ""
+
+#: templates/admin/dashboard.php:68
+msgid "Manage providers"
+msgstr ""
+
+#: src/Config/Fields.php:125
+msgid "Marketing Panel"
+msgstr ""
+
+#: src/Config/Fields.php:219
+msgid "Max Attempts"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:22
+msgid "Max Upload Size"
+msgstr ""
+
+#: src/Config/Fields.php:75
+msgid "Medium"
+msgstr ""
+
+#: src/Config/Defaults.php:69
+msgid "Membership, dues & giving — all in one place."
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:69 src/Providers/Elementor/Widgets/BaseAuthWidget.php:57
+msgid "Minimal Mobile"
+msgstr ""
+
+#: src/Config/Fields.php:220
+msgid "Minimum Password Length"
+msgstr ""
+
+#: src/Services/Auth/RegistrationService.php:36
+msgid "New account registration is currently closed."
+msgstr ""
+
+#: templates/partials/auth-form.php:76
+msgid "New password"
+msgstr ""
+
+#: templates/admin/settings.php:87 templates/admin/tabs/system_status.php:19
+msgid "Not configured"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:46
+msgid "Not created"
+msgstr ""
+
+#: templates/admin/dashboard.php:95
+msgid "Off"
+msgstr ""
+
+#: templates/admin/dashboard.php:95
+msgid "On"
+msgstr ""
+
+#: src/Config/Fields.php:172
+msgid "One per line: Label=URL"
+msgstr ""
+
+#: src/Config/Fields.php:150
+msgid "One per line: Title::Description::icon — icon is one of users, shield, sparkles."
+msgstr ""
+
+#: src/Config/Fields.php:196
+msgid "One per line: role=url — e.g. administrator=/wp-admin/, subscriber=/dashboard/. Takes priority over the Login Redirect URL above."
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:20
+msgid "Outgoing Email (wp_mail)"
+msgstr ""
+
+#: src/Config/Fields.php:86
+msgid "Outline"
+msgstr ""
+
+#: src/Config/Fields.php:134
+msgid "Overlay Opacity (0-100)"
+msgstr ""
+
+#: src/Admin/PageTemplateMetaBox.php:52
+msgid "Overrides the site-wide template for any KMD Auth shortcode/block on this page only."
+msgstr ""
+
+#: templates/admin/dashboard.php:104
+msgid "PHP"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:21
+msgid "PHP Memory Limit"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:14
+msgid "PHP Version"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/BaseAuthWidget.php:101
+msgid "Padding"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:29
+msgid "Page"
+msgstr ""
+
+#: src/Config/Fields.php:177
+msgid "Pages"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:23
+msgid "Pages created."
+msgstr ""
+
+#: src/Components/PasswordInput.php:14 templates/partials/auth-form.php:31 templates/partials/auth-form.php:48
+msgid "Password"
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:82
+msgid "Password must be at least %d characters."
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:88
+msgid "Password must include a number."
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:92
+msgid "Password must include an uppercase letter."
+msgstr ""
+
+#: src/Controllers/ResetPasswordController.php:51 src/Controllers/ResetPasswordController.php:52 src/Services/Auth/ValidationService.php:65
+msgid "Passwords do not match."
+msgstr ""
+
+#: src/Config/Defaults.php:71
+msgid "Pay dues, support campaigns, and stay in the loop with real-time notifications from your society."
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:17
+msgid "Permalinks"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:17
+msgid "Plain — KMD Auth still works, but URLs will look different"
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:55
+msgid "Please enter a password."
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:48
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: src/Controllers/ForgotPasswordController.php:36
+msgid "Please enter your email address."
+msgstr ""
+
+#: src/Services/Auth/LoginService.php:34
+msgid "Please enter your email or username."
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:46
+msgid "Please enter your email."
+msgstr ""
+
+#: src/Services/Auth/ValidationService.php:40
+msgid "Please enter your name."
+msgstr ""
+
+#: src/Services/Auth/LoginService.php:38
+msgid "Please enter your password."
+msgstr ""
+
+#: src/Services/Auth/RegistrationService.php:58
+msgid "Please fix the highlighted fields."
+msgstr ""
+
+#: src/Services/Auth/LoginService.php:44
+msgid "Please sign in with your email address."
+msgstr ""
+
+#: src/Config/Fields.php:206
+msgid "Popup Animation"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:17
+msgid "Pretty permalinks — required for /login style routes"
+msgstr ""
+
+#: templates/admin/dashboard.php:79
+msgid "Quick Actions"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:18
+msgid "REST API"
+msgstr ""
+
+#: templates/admin/dashboard.php:106
+msgid "Rate Limiting"
+msgstr ""
+
+#: src/Config/Fields.php:195
+msgid "Redirect By Role"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:76 src/Providers/Elementor/Widgets/BaseAuthWidget.php:65
+msgid "Redirect URL"
+msgstr ""
+
+#: src/Config/Fields.php:184
+msgid "Redirect wp-admin"
+msgstr ""
+
+#: src/Config/Fields.php:183
+msgid "Redirect wp-login.php"
+msgstr ""
+
+#: src/Config/Fields.php:181
+msgid "Redirects"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:53
+msgid "Register"
+msgstr ""
+
+#: src/Config/Fields.php:112
+msgid "Register Heading"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:16
+msgid "Register Page"
+msgstr ""
+
+#: src/Config/Fields.php:60
+msgid "Register Slug"
+msgstr ""
+
+#: src/Config/Fields.php:113
+msgid "Register Subheading"
+msgstr ""
+
+#: src/Config/Fields.php:39
+msgid "Registration Enabled"
+msgstr ""
+
+#: templates/partials/auth-form.php:33
+msgid "Remember me"
+msgstr ""
+
+#: templates/admin/settings.php:76
+msgid "Remove"
+msgstr ""
+
+#: templates/partials/auth-form.php:69
+msgid "Request a new link"
+msgstr ""
+
+#: src/Config/Fields.php:221
+msgid "Require A Number"
+msgstr ""
+
+#: src/Config/Fields.php:222
+msgid "Require An Uppercase Letter"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:47
+msgid "Reset Everything"
+msgstr ""
+
+#: src/Config/Fields.php:121
+msgid "Reset Password Button Label"
+msgstr ""
+
+#: src/Config/Fields.php:116
+msgid "Reset Password Heading"
+msgstr ""
+
+#: src/Config/Fields.php:62
+msgid "Reset Password Slug"
+msgstr ""
+
+#: src/Config/Fields.php:117
+msgid "Reset Password Subheading"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:44
+msgid "Reset all KMD Auth settings to defaults? This cannot be undone."
+msgstr ""
+
+#: src/Config/Defaults.php:66 src/Core/AuthShell.php:67
+msgid "Reset password"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:42
+msgid "Reset to Defaults"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:43
+msgid "Resets every KMD Auth setting back to its default value. This cannot be undone."
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:32
+msgid "Restore settings from a previously exported JSON file. This overwrites current settings."
+msgstr ""
+
+#: src/Config/Fields.php:192
+msgid "Return To Previous Page After Login"
+msgstr ""
+
+#: src/Config/Fields.php:57
+msgid "Routing"
+msgstr ""
+
+#: src/Config/Fields.php:209
+msgid "Scale"
+msgstr ""
+
+#: src/Config/Fields.php:216
+msgid "Security"
+msgstr ""
+
+#: src/Config/Fields.php:120
+msgid "Send Reset Link Button Label"
+msgstr ""
+
+#: src/Config/Defaults.php:65
+msgid "Send reset link"
+msgstr ""
+
+#: src/Config/Fields.php:167
+msgid "Sender Email"
+msgstr ""
+
+#: src/Config/Fields.php:166
+msgid "Sender Name"
+msgstr ""
+
+#: templates/admin/dashboard.php:82
+msgid "Set Up Branding"
+msgstr ""
+
+#: src/Config/Defaults.php:61
+msgid "Set a new password"
+msgstr ""
+
+#: src/Core/AuthShell.php:68
+msgid "Set new password"
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:10
+msgid "Settings imported successfully."
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:17
+msgid "Settings reset to defaults."
+msgstr ""
+
+#: templates/admin/dashboard.php:72
+msgid "Setup Progress"
+msgstr ""
+
+#: templates/admin/tabs/documentation.php:14
+msgid "Shortcodes: [kmd_auth mode=\"login|register|forgot|reset\" template=\"1|2|3\" redirect=\"/dashboard\" class=\"my-class\"], plus [kmd_login], [kmd_register], [kmd_forgot_password], [kmd_reset_password], [kmd_logout]."
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/BaseAuthWidget.php:84
+msgid "Show"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/RegisterWidget.php:35
+msgid "Show \"Already have an account\" Link"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/LoginWidget.php:33 src/Providers/Elementor/Widgets/RegisterWidget.php:33
+msgid "Show Logo"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/LoginWidget.php:36
+msgid "Show Register Link"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/LoginWidget.php:35
+msgid "Show Remember Me"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/LoginWidget.php:34
+msgid "Show Social Login"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/RegisterWidget.php:34
+msgid "Show Social Signup"
+msgstr ""
+
+#: src/Components/PasswordVisibilityToggle.php:21
+msgid "Show password"
+msgstr ""
+
+#: src/Config/Fields.php:118
+msgid "Sign In Button Label"
+msgstr ""
+
+#: src/Config/Defaults.php:63 src/Core/AuthShell.php:65 src/Frontend/PopupManager.php:39
+msgid "Sign in"
+msgstr ""
+
+#: src/Config/Defaults.php:56
+msgid "Sign in to continue to your dashboard."
+msgstr ""
+
+#: src/Admin/PageTemplateMetaBox.php:47 src/Providers/Elementor/Widgets/AuthContainerWidget.php:66 src/Providers/Elementor/Widgets/BaseAuthWidget.php:54
+msgid "Site Default"
+msgstr ""
+
+#: src/Config/Fields.php:210
+msgid "Slide"
+msgstr ""
+
+#: src/Config/Fields.php:149
+msgid "Slides"
+msgstr ""
+
+#: src/Config/Fields.php:74
+msgid "Small"
+msgstr ""
+
+#: src/Config/Fields.php:156 templates/admin/dashboard.php:66
+msgid "Social Login"
+msgstr ""
+
+#: src/Config/Fields.php:85
+msgid "Soft"
+msgstr ""
+
+#: src/Config/Fields.php:84
+msgid "Solid"
+msgstr ""
+
+#: src/Services/Auth/PasswordService.php:37
+msgid "Someone has requested a password reset for the account \\\"%1\\$s\\\" on %2\\$s.\\n\\nIf this was you, click the link below to choose a new password:\\n%3\\$s\\n\\nIf you didn't request this, you can safely ignore this email."
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:67 src/Providers/Elementor/Widgets/BaseAuthWidget.php:55
+msgid "Split Screen"
+msgstr ""
+
+#: src/Config/Defaults.php:58
+msgid "Start your journey in a few seconds."
+msgstr ""
+
+#: templates/admin/tabs/pages.php:30
+msgid "Status"
+msgstr ""
+
+#: templates/admin/settings.php:83
+msgid "Status:"
+msgstr ""
+
+#: src/Config/Fields.php:128
+msgid "Subheading"
+msgstr ""
+
+#: src/Config/Fields.php:47
+msgid "Subscriber"
+msgstr ""
+
+#: templates/admin/tabs/documentation.php:25
+msgid "Support"
+msgstr ""
+
+#: src/Config/Fields.php:100
+msgid "Support Email"
+msgstr ""
+
+#: src/Config/Fields.php:101
+msgid "Support URL"
+msgstr ""
+
+#: templates/admin/dashboard.php:101
+msgid "System Health"
+msgstr ""
+
+#: src/Config/Fields.php:237
+msgid "System Status"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/AuthContainerWidget.php:62 src/Providers/Elementor/Widgets/BaseAuthWidget.php:50
+msgid "Template"
+msgstr ""
+
+#: src/Config/Fields.php:28 src/Templates/TemplateRegistry.php:32
+msgid "Template 1 — Modern Split Screen"
+msgstr ""
+
+#: src/Config/Fields.php:29 src/Templates/TemplateRegistry.php:36
+msgid "Template 2 — Split Testimonial"
+msgstr ""
+
+#: src/Config/Fields.php:30 src/Templates/TemplateRegistry.php:40
+msgid "Template 3 — Aurora Serif"
+msgstr ""
+
+#: src/Config/Fields.php:22
+msgid "Templates"
+msgstr ""
+
+#: templates/admin/settings.php:113
+msgid "Test Configuration"
+msgstr ""
+
+#: src/Config/Fields.php:140
+msgid "Testimonial Avatar"
+msgstr ""
+
+#: src/Config/Fields.php:138
+msgid "Testimonial Name"
+msgstr ""
+
+#: src/Config/Fields.php:137
+msgid "Testimonial Quote"
+msgstr ""
+
+#: src/Config/Fields.php:139
+msgid "Testimonial Role"
+msgstr ""
+
+#: src/Providers/Google/GoogleAuthController.php:124
+msgid "That does not look like a valid Google Client ID."
+msgstr ""
+
+#: src/Services/Auth/RegistrationService.php:45
+msgid "That email is already registered."
+msgstr ""
+
+#: templates/admin/tabs/import_export.php:12
+msgid "That file could not be imported. Make sure it is a KMD Auth export."
+msgstr ""
+
+#: src/Services/Auth/RegistrationService.php:54
+msgid "That username is already taken."
+msgstr ""
+
+#: src/Providers/Google/GoogleClient.php:72
+msgid "The Google token has expired."
+msgstr ""
+
+#: src/Providers/Google/GoogleClient.php:64
+msgid "The Google token issuer could not be verified."
+msgstr ""
+
+#: src/Providers/Google/GoogleClient.php:68
+msgid "The Google token was not issued for this site."
+msgstr ""
+
+#: src/Services/Auth/LoginService.php:54
+msgid "This account has been disabled."
+msgstr ""
+
+#: src/Controllers/ResetPasswordController.php:39 templates/partials/auth-form.php:68
+msgid "This reset link is invalid or has expired."
+msgstr ""
+
+#: src/Controllers/AjaxController.php:30
+msgid "Too many attempts. Please wait a few minutes and try again."
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:18 templates/admin/tabs/system_status.php:20
+msgid "Unavailable"
+msgstr ""
+
+#: templates/partials/auth-form.php:46
+msgid "Username"
+msgstr ""
+
+#: templates/admin/dashboard.php:55
+msgid "Version"
+msgstr ""
+
+#: templates/admin/tabs/about.php:13
+msgid "Version %s"
+msgstr ""
+
+#: templates/admin/tabs/pages.php:53
+msgid "View"
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/LoginWidget.php:30 src/Providers/Elementor/Widgets/RegisterWidget.php:30
+msgid "Visibility"
+msgstr ""
+
+#: src/Config/Defaults.php:60
+msgid "We will send you a reset link."
+msgstr ""
+
+#: src/Config/Defaults.php:55
+msgid "Welcome back"
+msgstr ""
+
+#: src/Controllers/LoginController.php:49
+msgid "Welcome back!"
+msgstr ""
+
+#: templates/admin/dashboard.php:105
+msgid "WordPress"
+msgstr ""
+
+#: templates/admin/tabs/system_status.php:15
+msgid "WordPress Version"
+msgstr ""
+
+#: src/Config/Fields.php:108
+msgid "Wording"
+msgstr ""
+
+#: src/Admin/ImportExportController.php:26 src/Admin/ImportExportController.php:42 src/Admin/ImportExportController.php:72 src/Admin/PagesController.php:20 src/Providers/Google/GoogleAuthController.php:110
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Controllers/RegisterController.php:57
+msgid "Your account has been created."
+msgstr ""
+
+#: templates/admin/dashboard.php:50
+msgid "Your authentication experience, at a glance."
+msgstr ""
+
+#: src/Controllers/ResetPasswordController.php:68
+msgid "Your password has been updated. You can now sign in."
+msgstr ""
+
+#: src/Controllers/AjaxController.php:26
+msgid "Your session has expired. Please refresh the page and try again."
+msgstr ""
+
+#: src/Providers/Elementor/Widgets/BaseAuthWidget.php:67
+msgid "https://example.com/dashboard"
+msgstr ""
+
+#: src/Components/Divider.php:12
+msgid "or"
+msgstr ""
+
