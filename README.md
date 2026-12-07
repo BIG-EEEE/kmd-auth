@@ -6,6 +6,14 @@ underneath: no separate user database and no custom tables.
 
 **Version:** `1.0.0`
 
+## Screenshots
+
+Running on a live WordPress site (Split Testimonial template, fully branded through the plugin settings):
+
+| Sign in | Create account |
+|---|---|
+| ![Sign in screen](docs/screenshots/login.png) | ![Create account screen](docs/screenshots/register.png) |
+
 ## Features
 
 - **Two brandable templates:** Split Testimonial and Aurora Serif.
