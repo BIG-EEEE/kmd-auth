@@ -12,22 +12,6 @@ use WP_Error;
  */
 final class ValidationService {
 
-	private const ERROR_COPY = [
-		'invalid_username'      => "We couldn't find an account with those details.",
-		'invalid_email'         => "We couldn't find an account with those details.",
-		'incorrect_password'    => 'That password is incorrect.',
-		'empty_username'        => 'Please enter your email or username.',
-		'empty_password'        => 'Please enter your password.',
-		'account_disabled'      => 'This account has been disabled.',
-		'existing_user_login'   => 'That username is already taken.',
-		'existing_user_email'   => 'That email is already registered.',
-		'registration_disabled' => 'New account registration is currently closed.',
-		'registration_invalid'  => 'Please fix the highlighted fields.',
-		'invalidcombo'          => 'This reset link is invalid or has expired.',
-		'invalid_key'           => 'This reset link is invalid or has expired.',
-		'expiredkey'            => 'This reset link is invalid or has expired.',
-	];
-
 	/**
 	 * @param array<string, mixed> $data
 	 * @param array<string, mixed> $requirements
@@ -69,12 +53,14 @@ final class ValidationService {
 	}
 
 	/**
+	 * @param string               $password Slashed, as submitted.
 	 * @param array<string, mixed> $requirements
 	 * @return string[]
 	 */
 	public function password_strength_errors( string $password, array $requirements ): array {
-		$errors = [];
-		$min    = (int) ( $requirements['password_min_length'] ?? 8 );
+		$errors   = [];
+		$min      = (int) ( $requirements['password_min_length'] ?? 8 );
+		$password = wp_unslash( $password );
 
 		if ( strlen( $password ) < $min ) {
 			$errors[] = sprintf(
@@ -96,12 +82,14 @@ final class ValidationService {
 	}
 
 	public function describe_wp_error( WP_Error $error ): string {
-		$code = $error->get_error_code();
-
-		if ( isset( self::ERROR_COPY[ $code ] ) ) {
-			return __( self::ERROR_COPY[ $code ], 'kmd-auth' );
-		}
-
-		return wp_strip_all_tags( $error->get_error_message() );
+		return match ( $error->get_error_code() ) {
+			// One message for all three: telling them apart would reveal
+			// which usernames and emails have an account.
+			'invalid_username', 'invalid_email', 'incorrect_password' => __( 'Those sign-in details are incorrect.', 'kmd-auth' ),
+			'existing_user_login'                                     => __( 'That username is already taken.', 'kmd-auth' ),
+			'existing_user_email'                                     => __( 'That email is already registered.', 'kmd-auth' ),
+			'invalidcombo', 'invalid_key', 'expired_key'              => __( 'This reset link is invalid or has expired.', 'kmd-auth' ),
+			default                                                   => wp_strip_all_tags( $error->get_error_message() ),
+		};
 	}
 }

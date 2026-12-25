@@ -40,26 +40,21 @@ final class Fields {
 					'auto_login_after_register'     => [ 'type' => 'checkbox', 'label' => __( 'Auto Login After Registration', 'kmd-auth' ) ],
 					'generate_username_from_email'  => [ 'type' => 'checkbox', 'label' => __( 'Generate Username From Email', 'kmd-auth' ) ],
 					'default_role'                  => [
-						'type'    => 'select',
-						'label'   => __( 'Default Role For New Users', 'kmd-auth' ),
-						'options' => [
-							'subscriber'    => __( 'Subscriber', 'kmd-auth' ),
-							'contributor'   => __( 'Contributor', 'kmd-auth' ),
-							'author'        => __( 'Author', 'kmd-auth' ),
-							'editor'        => __( 'Editor', 'kmd-auth' ),
-							'administrator' => __( 'Administrator', 'kmd-auth' ),
-						],
+						'type'        => 'select',
+						'label'       => __( 'Default Role For New Users', 'kmd-auth' ),
+						'options'     => self::roles(),
+						'description' => __( 'Everyone who registers gets this role, so keep it to one you would give a stranger.', 'kmd-auth' ),
 					],
 				],
 			],
 			'routing'    => [
 				'label'  => __( 'Routing', 'kmd-auth' ),
 				'fields' => [
-					'login_slug'           => [ 'type' => 'text', 'label' => __( 'Login Slug', 'kmd-auth' ) ],
-					'register_slug'        => [ 'type' => 'text', 'label' => __( 'Register Slug', 'kmd-auth' ) ],
-					'forgot_password_slug' => [ 'type' => 'text', 'label' => __( 'Forgot Password Slug', 'kmd-auth' ) ],
-					'reset_password_slug'  => [ 'type' => 'text', 'label' => __( 'Reset Password Slug', 'kmd-auth' ) ],
-					'logout_slug'          => [ 'type' => 'text', 'label' => __( 'Logout Slug', 'kmd-auth' ) ],
+					'login_slug'           => [ 'type' => 'slug', 'label' => __( 'Login Slug', 'kmd-auth' ) ],
+					'register_slug'        => [ 'type' => 'slug', 'label' => __( 'Register Slug', 'kmd-auth' ) ],
+					'forgot_password_slug' => [ 'type' => 'slug', 'label' => __( 'Forgot Password Slug', 'kmd-auth' ) ],
+					'reset_password_slug'  => [ 'type' => 'slug', 'label' => __( 'Reset Password Slug', 'kmd-auth' ) ],
+					'logout_slug'          => [ 'type' => 'slug', 'label' => __( 'Logout Slug', 'kmd-auth' ) ],
 				],
 			],
 			'appearance' => [
@@ -147,10 +142,14 @@ final class Fields {
 				'label'  => __( 'Emails', 'kmd-auth' ),
 				'fields' => [
 					'sender_name'  => [ 'type' => 'text', 'label' => __( 'Sender Name', 'kmd-auth' ) ],
-					'sender_email' => [ 'type' => 'email', 'label' => __( 'Sender Email', 'kmd-auth' ) ],
+					'sender_email' => [
+						'type'        => 'email',
+						'label'       => __( 'Sender Email', 'kmd-auth' ),
+						'description' => __( "Use an address on this site's own domain. The site admin email counts as not set: WordPress then sends from its default address.", 'kmd-auth' ),
+					],
 					'footer_text'  => [ 'type' => 'text', 'label' => __( 'Email Footer Text', 'kmd-auth' ) ],
 					'footer_links' => [
-						'type'        => 'textarea',
+						'type'        => 'url_map',
 						'label'       => __( 'Email Footer Links', 'kmd-auth' ),
 						'description' => __( 'One per line: Label=URL', 'kmd-auth' ),
 					],
@@ -168,13 +167,13 @@ final class Fields {
 					'admin_bypass_enabled'  => [
 						'type'        => 'checkbox',
 						'label'       => __( 'Administrator Emergency Bypass', 'kmd-auth' ),
-						'description' => __( 'Keeps wp-login.php reachable for administrators even when the redirects above are on — prevents a misconfiguration from locking everyone out.', 'kmd-auth' ),
+						'description' => __( 'Keeps the standard login form reachable at /wp-login.php?kmd_bypass=1 even when the redirects above are on — prevents a misconfiguration from locking everyone out.', 'kmd-auth' ),
 					],
 					'login_redirect_url'    => [ 'type' => 'url', 'label' => __( 'Login Redirect URL', 'kmd-auth' ) ],
 					'logout_redirect_url'   => [ 'type' => 'url', 'label' => __( 'Logout Redirect URL', 'kmd-auth' ) ],
 					'previous_page_enabled' => [ 'type' => 'checkbox', 'label' => __( 'Return To Previous Page After Login', 'kmd-auth' ) ],
 					'role_redirects'        => [
-						'type'        => 'textarea',
+						'type'        => 'url_map',
 						'label'       => __( 'Redirect By Role', 'kmd-auth' ),
 						'description' => __( 'One per line: role=url — e.g. administrator=/wp-admin/, subscriber=/dashboard/. Takes priority over the Login Redirect URL above.', 'kmd-auth' ),
 					],
@@ -199,8 +198,8 @@ final class Fields {
 				'label'  => __( 'Security', 'kmd-auth' ),
 				'fields' => [
 					'rate_limit_enabled'         => [ 'type' => 'checkbox', 'label' => __( 'Enable Rate Limiting', 'kmd-auth' ) ],
-					'max_attempts'               => [ 'type' => 'number', 'label' => __( 'Max Attempts', 'kmd-auth' ) ],
-					'password_min_length'        => [ 'type' => 'number', 'label' => __( 'Minimum Password Length', 'kmd-auth' ) ],
+					'max_attempts'               => [ 'type' => 'number', 'min' => 1, 'label' => __( 'Max Attempts', 'kmd-auth' ) ],
+					'password_min_length'        => [ 'type' => 'number', 'min' => 1, 'label' => __( 'Minimum Password Length', 'kmd-auth' ) ],
 					'password_require_number'    => [ 'type' => 'checkbox', 'label' => __( 'Require A Number', 'kmd-auth' ) ],
 					'password_require_uppercase' => [ 'type' => 'checkbox', 'label' => __( 'Require An Uppercase Letter', 'kmd-auth' ) ],
 				],
@@ -229,5 +228,14 @@ final class Fields {
 				'fields' => [],
 			],
 		];
+	}
+
+	/**
+	 * Every role on this site, including ones added by other plugins.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function roles(): array {
+		return array_map( 'translate_user_role', wp_roles()->get_names() );
 	}
 }

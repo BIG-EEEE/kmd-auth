@@ -29,34 +29,29 @@ final class Router implements Registrable {
 	}
 
 	public function dispatch(): void {
-		$path  = $this->current_path();
-		$route = $this->urls->match( $path );
+		$route = $this->urls->match_current();
 
 		if ( null !== $route ) {
 			if ( 'logout' === $route->form ) {
 				$this->logout->handle(); // exits internally after redirecting
 			}
 
+			// wp-admin's "session expired" dialog loads the login URL in an
+			// iframe and needs core's own interim screen to close itself.
+			if ( 'login' === $route->form && isset( $_GET['interim-login'] ) ) {
+				wp_safe_redirect( add_query_arg( 'interim-login', '1', site_url( 'wp-login.php', 'login' ) ) );
+				exit;
+			}
+
 			$this->controller->handle( $route );
 			exit;
 		}
 
-		$oauth_match = $this->oauth->match_path( $path );
+		$oauth_match = $this->oauth->match_path( $this->urls->current_path() );
 
 		if ( null !== $oauth_match ) {
 			$this->oauth->dispatch( $oauth_match['id'], $oauth_match['type'] ); // exits internally
 			exit;
 		}
-	}
-
-	private function current_path(): string {
-		$request   = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), PHP_URL_PATH );
-		$home_path = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
-
-		if ( '' !== $home_path && '/' !== $home_path && str_starts_with( $request, $home_path ) ) {
-			$request = substr( $request, strlen( $home_path ) );
-		}
-
-		return '/' . ltrim( $request, '/' );
 	}
 }

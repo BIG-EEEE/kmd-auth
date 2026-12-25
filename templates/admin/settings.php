@@ -24,6 +24,8 @@ $section = $sections[ $active_tab ];
 			</div>
 		</header>
 
+		<?php settings_errors(); // Outcome of a save made without JavaScript. ?>
+
 		<div class="kmd-admin-content" data-kmd-admin-content>
 			<?php include __DIR__ . '/partials/settings-content.php'; ?>
 		</div>

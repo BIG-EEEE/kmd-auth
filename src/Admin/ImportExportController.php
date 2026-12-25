@@ -4,7 +4,6 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Admin;
 
-use KMDAuth\Config\Defaults;
 use KMDAuth\Core\Registrable;
 use KMDAuth\Settings\SettingsManager;
 
@@ -14,6 +13,8 @@ use KMDAuth\Settings\SettingsManager;
  * everything the plugin stores lives in this one option.
  */
 final class ImportExportController implements Registrable {
+
+	public function __construct( private readonly SettingsManager $settings ) {}
 
 	public function register(): void {
 		add_action( 'admin_post_kmd_auth_export', [ $this, 'handle_export' ] );
@@ -55,13 +56,13 @@ final class ImportExportController implements Registrable {
 		$decoded  = is_string( $contents ) ? json_decode( $contents, true ) : null;
 		$settings = is_array( $decoded ) ? ( $decoded['settings'] ?? null ) : null;
 
-		if ( ! is_array( $settings ) ) {
+		if ( ! is_array( $settings ) || 'kmd-auth' !== ( $decoded['plugin'] ?? '' ) ) {
 			wp_safe_redirect( add_query_arg( 'kmd_import_result', 'error', $redirect ) );
 			exit;
 		}
 
-		$sanitized = array_replace_recursive( Defaults::all(), $settings );
-		update_option( SettingsManager::OPTION_KEY, $sanitized );
+		$this->settings->reset();
+		$this->settings->save( $settings );
 
 		wp_safe_redirect( add_query_arg( 'kmd_import_result', 'success', $redirect ) );
 		exit;
@@ -74,7 +75,7 @@ final class ImportExportController implements Registrable {
 
 		check_admin_referer( 'kmd_auth_reset' );
 
-		update_option( SettingsManager::OPTION_KEY, Defaults::all() );
+		$this->settings->reset();
 
 		wp_safe_redirect(
 			add_query_arg(

@@ -45,7 +45,21 @@ final class AssetLoader implements Registrable {
 	public function __construct( private readonly UrlManager $urls ) {}
 
 	public function register(): void {
+		add_action( 'init', [ $this, 'register_styles' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'maybe_enqueue' ] );
+	}
+
+	/**
+	 * @return string[] Handles of the design-system stylesheets.
+	 */
+	public function style_handles(): array {
+		return array_keys( self::STYLES );
+	}
+
+	public function register_styles(): void {
+		foreach ( self::STYLES as $handle => [ $file, $deps ] ) {
+			wp_register_style( $handle, KMD_AUTH_URL . 'assets/css/' . $file, $deps, KMD_AUTH_VERSION );
+		}
 	}
 
 	public function maybe_enqueue(): void {
@@ -85,19 +99,27 @@ final class AssetLoader implements Registrable {
 
 			$elementor_data = get_post_meta( $post->ID, '_elementor_data', true );
 
-			if ( is_string( $elementor_data ) && str_contains( $elementor_data, 'kmd-auth-' ) ) {
+			if ( is_string( $elementor_data ) && str_contains( $elementor_data, '"widgetType":"kmd-' ) ) {
 				return true;
 			}
 		}
 
-		$path = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
-
-		return null !== $this->urls->match( $path );
+		return null !== $this->urls->match_current();
 	}
 
+	/**
+	 * Safe to call more than once. Forms call it while they render, which
+	 * covers the places `is_auth_context()` can't see from the page itself
+	 * (widgets, block-theme template parts, `KMD_Auth::render()`) — by then
+	 * the assets land in the footer.
+	 */
 	public function enqueue(): void {
-		foreach ( self::STYLES as $handle => [ $file, $deps ] ) {
-			wp_enqueue_style( $handle, KMD_AUTH_URL . 'assets/css/' . $file, $deps, KMD_AUTH_VERSION );
+		if ( wp_script_is( 'kmd-auth-forms' ) ) {
+			return;
+		}
+
+		foreach ( $this->style_handles() as $handle ) {
+			wp_enqueue_style( $handle );
 		}
 
 		if ( is_rtl() ) {
@@ -117,7 +139,15 @@ final class AssetLoader implements Registrable {
 		wp_localize_script(
 			'kmd-auth-forms',
 			'KMDAuthConfig',
-			[ 'ajaxUrl' => admin_url( 'admin-ajax.php' ) ]
+			[
+				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+				'i18n'    => [
+					'showPassword' => __( 'Show password', 'kmd-auth' ),
+					'hidePassword' => __( 'Hide password', 'kmd-auth' ),
+					'genericError' => __( 'Something went wrong. Please try again.', 'kmd-auth' ),
+					'networkError' => __( 'A network error occurred. Please try again.', 'kmd-auth' ),
+				],
+			]
 		);
 	}
 

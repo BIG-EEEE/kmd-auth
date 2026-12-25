@@ -169,7 +169,8 @@ final class Plugin {
 			ShortcodeManager::class,
 			static fn (): ShortcodeManager => new ShortcodeManager(
 				$c->get( TemplateRenderer::class ),
-				$c->get( AppearanceAttributes::class )
+				$c->get( AppearanceAttributes::class ),
+				$c->get( AssetLoader::class )
 			)
 		);
 
@@ -191,17 +192,24 @@ final class Plugin {
 
 		$c->set(
 			PopupManager::class,
-			static fn (): PopupManager => new PopupManager( $c->get( TemplateRenderer::class ) )
+			static fn (): PopupManager => new PopupManager(
+				$c->get( TemplateRenderer::class ),
+				$c->get( AppearanceAttributes::class )
+			)
 		);
 
 		$c->set(
 			ElementorIntegration::class,
-			static fn (): ElementorIntegration => new ElementorIntegration( $c->get( ShortcodeManager::class ) )
+			static fn (): ElementorIntegration => new ElementorIntegration()
 		);
 
 		$c->set(
 			BlockManager::class,
-			static fn (): BlockManager => new BlockManager( $c->get( ShortcodeManager::class ) )
+			static fn (): BlockManager => new BlockManager(
+				$c->get( ShortcodeManager::class ),
+				$c->get( AssetLoader::class ),
+				$c->get( TemplateRegistry::class )
+			)
 		);
 
 		$c->set( PageInstaller::class, static fn (): PageInstaller => new PageInstaller() );
@@ -216,7 +224,7 @@ final class Plugin {
 			static fn (): PageTemplateMetaBox => new PageTemplateMetaBox( $c->get( TemplateRegistry::class ) )
 		);
 
-		$c->set( ImportExportController::class, static fn (): ImportExportController => new ImportExportController() );
+		$c->set( ImportExportController::class, static fn (): ImportExportController => new ImportExportController( $c->get( SettingsManager::class ) ) );
 
 		$c->set(
 			AdminAjaxController::class,
@@ -231,7 +239,7 @@ final class Plugin {
 		$c->set( SecurityService::class, static fn (): SecurityService => new SecurityService() );
 		$c->set( UserService::class, static fn (): UserService => new UserService() );
 		$c->set( SessionService::class, static fn (): SessionService => new SessionService() );
-		$c->set( RedirectResolver::class, static fn (): RedirectResolver => new RedirectResolver() );
+		$c->set( RedirectResolver::class, static fn (): RedirectResolver => new RedirectResolver( $c->get( UrlManager::class ) ) );
 
 		$c->set(
 			LoginService::class,
@@ -294,7 +302,10 @@ final class Plugin {
 
 		$c->set(
 			LogoutController::class,
-			static fn (): LogoutController => new LogoutController( $c->get( SessionService::class ) )
+			static fn (): LogoutController => new LogoutController(
+				$c->get( SessionService::class ),
+				$c->get( UrlManager::class )
+			)
 		);
 
 		$this->register_oauth_services();
@@ -312,7 +323,8 @@ final class Plugin {
 				$c->get( UserService::class ),
 				$c->get( SessionService::class ),
 				$c->get( UrlManager::class ),
-				$c->get( RedirectResolver::class )
+				$c->get( RedirectResolver::class ),
+				$c->get( LoginService::class )
 			)
 		);
 
@@ -339,6 +351,7 @@ final class Plugin {
 		$c->get( AuthApp::class )->register();
 		$c->get( ShortcodeManager::class )->register();
 		$c->get( SettingsManager::class )->register();
+		$c->get( LoginService::class )->register();
 		$c->get( PasswordService::class )->register();
 		$c->get( EmailService::class )->register();
 		$c->get( LoginController::class )->register();

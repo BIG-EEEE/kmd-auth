@@ -4,7 +4,7 @@ A WordPress plugin that replaces the default login, registration and password-re
 theme-independent authentication experience. It uses **native WordPress users and authentication APIs**
 underneath: no separate user database and no custom tables.
 
-**Version:** `1.0.0`
+**Version:** `1.0.1`
 
 ## Screenshots
 
@@ -35,11 +35,20 @@ Running on a live WordPress site (Split Testimonial template, fully branded thro
 ## Installation
 
 1. Copy the plugin folder to `/wp-content/plugins/kmd-auth`.
-2. Run `composer install` inside it if `vendor/autoload.php` isn't present.
-3. Activate the plugin.
-4. Open **KMD Auth → Dashboard** in the admin sidebar to pick a template and set your branding.
-5. Visit `/login`, `/register` or `/forgot-password`. No page setup is needed, because these are virtual
-   routes the plugin handles itself.
+2. Activate the plugin. There is no build step; `composer install` is optional and only swaps in Composer's
+   optimized autoloader.
+3. Open **KMD Auth → Dashboard** in the admin sidebar to pick a template and set your branding.
+4. Visit `/login`, `/register` or `/forgot-password`. No page setup is needed, because these are virtual
+   routes the plugin handles itself. They need pretty permalinks (**Settings → Permalinks**, anything but
+   "Plain").
+
+Activating the plugin opens registration at `/register`, whatever **Settings → General → Membership** says.
+Turn it off under **KMD Auth → General** if you don't want public sign-ups.
+
+### Locked out?
+
+While **Redirect wp-login.php** is on, `/wp-login.php?kmd_bypass=1` still shows WordPress's own login form.
+The **Administrator Emergency Bypass** setting controls this.
 
 ## Shortcodes
 

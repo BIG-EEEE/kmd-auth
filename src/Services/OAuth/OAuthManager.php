@@ -36,12 +36,15 @@ final class OAuthManager {
 	}
 
 	/**
+	 * Paths of disabled providers don't match, so they 404 like any other
+	 * unknown URL.
+	 *
 	 * @return array{id:string, type:'start'|'callback'}|null
 	 */
 	public function match_path( string $path ): ?array {
 		$path = trim( $path, '/' );
 
-		foreach ( $this->providers as $id => $provider ) {
+		foreach ( $this->enabled_providers() as $id => $provider ) {
 			if ( $provider->callback_path() === $path ) {
 				return [ 'id' => $id, 'type' => 'callback' ];
 			}
@@ -82,6 +85,6 @@ final class OAuthManager {
 
 		$url = home_url( '/' . $provider->start_path() . '/' );
 
-		return '' !== $redirect_to ? add_query_arg( 'redirect_to', $redirect_to, $url ) : $url;
+		return '' !== $redirect_to ? add_query_arg( 'redirect_to', rawurlencode( $redirect_to ), $url ) : $url;
 	}
 }

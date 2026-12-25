@@ -218,6 +218,12 @@
 
 					var data = json.data || {};
 					showToast( json.success ? 'success' : 'error', data.message || ( json.success ? 'Saved.' : 'Something went wrong.' ) );
+
+					// Show what was actually stored: slugs get normalised,
+					// invalid values are ignored, and so on.
+					if ( json.success ) {
+						loadPanel( form.getAttribute( 'data-kmd-settings-tab' ), window.location.href, false );
+					}
 				} )
 				.catch( function () {
 					if ( submitButton ) {
@@ -299,7 +305,8 @@
 		document.body.addEventListener( 'click', function ( event ) {
 			var link = event.target.closest( '[data-kmd-nav]' );
 
-			if ( ! link ) {
+			// Leave "open in new tab/window" clicks to the browser.
+			if ( ! link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ) {
 				return;
 			}
 
@@ -307,9 +314,14 @@
 			loadPanel( link.getAttribute( 'data-kmd-tab' ), link.getAttribute( 'href' ), true );
 		} );
 
+		// So that going back to the panel the page was opened on finds it.
+		var current = document.querySelector( '.kmd-admin-sidebar__link.is-active' );
+		window.history.replaceState( { kmdTab: current ? current.getAttribute( 'data-kmd-tab' ) : 'dashboard' }, '' );
+
 		window.addEventListener( 'popstate', function ( event ) {
-			var tab = event.state && event.state.kmdTab ? event.state.kmdTab : 'dashboard';
-			loadPanel( tab, window.location.href, false );
+			if ( event.state && event.state.kmdTab ) {
+				loadPanel( event.state.kmdTab, window.location.href, false );
+			}
 		} );
 	}
 

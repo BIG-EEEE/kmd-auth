@@ -16,7 +16,8 @@ use KMDAuth\Settings\SettingsManager;
  */
 final class GoogleProvider implements OAuthProviderInterface {
 
-	private const STATE_TTL = 10 * MINUTE_IN_SECONDS;
+	private const STATE_TTL    = 10 * MINUTE_IN_SECONDS;
+	private const STATE_COOKIE = 'kmd_oauth_state';
 
 	public function __construct( private readonly GoogleAuthController $controller ) {}
 
@@ -61,7 +62,9 @@ final class GoogleProvider implements OAuthProviderInterface {
 		$redirect_to = isset( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : '';
 
 		set_transient( 'kmd_oauth_state_' . $state, [ 'redirect_to' => $redirect_to ], self::STATE_TTL );
+		$this->set_state_cookie( $state, time() + self::STATE_TTL );
 
+		nocache_headers();
 		wp_redirect( $this->authorize_url( $state ) );
 		exit;
 	}
@@ -71,7 +74,7 @@ final class GoogleProvider implements OAuthProviderInterface {
 	}
 
 	public function authorize_url( string $state ): string {
-		return add_query_arg(
+		return GoogleClient::AUTHORIZE_ENDPOINT . '?' . http_build_query(
 			[
 				'client_id'     => $this->client_id(),
 				'redirect_uri'  => $this->callback_url(),
@@ -81,16 +84,29 @@ final class GoogleProvider implements OAuthProviderInterface {
 				'access_type'   => 'online',
 				'prompt'        => 'select_account',
 			],
-			GoogleClient::AUTHORIZE_ENDPOINT
+			'',
+			'&',
+			PHP_QUERY_RFC3986
 		);
 	}
 
 	/**
 	 * One-time state verification: valid states are deleted on first use.
+	 * The state must also match the cookie set when this browser started
+	 * the flow — otherwise an attacker could send someone a callback link
+	 * of their own and sign them in to the attacker's account.
 	 *
 	 * @return array{redirect_to:string}|false
 	 */
 	public function verify_state( string $state ) {
+		$cookie = $_COOKIE[ self::STATE_COOKIE ] ?? '';
+
+		if ( ! is_string( $cookie ) || ! hash_equals( $cookie, $state ) ) {
+			return false;
+		}
+
+		$this->set_state_cookie( '', 1 );
+
 		$key  = 'kmd_oauth_state_' . $state;
 		$data = get_transient( $key );
 
@@ -101,6 +117,21 @@ final class GoogleProvider implements OAuthProviderInterface {
 		delete_transient( $key );
 
 		return is_array( $data ) ? $data : [ 'redirect_to' => '' ];
+	}
+
+	private function set_state_cookie( string $value, int $expires ): void {
+		setcookie(
+			self::STATE_COOKIE,
+			$value,
+			[
+				'expires'  => $expires,
+				'path'     => COOKIEPATH ?: '/',
+				'domain'   => (string) COOKIE_DOMAIN,
+				'secure'   => is_ssl(),
+				'httponly' => true,
+				'samesite' => 'Lax', // Sent on Google's top-level redirect back.
+			]
+		);
 	}
 
 	/**

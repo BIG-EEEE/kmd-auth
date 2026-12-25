@@ -15,19 +15,7 @@ use KMDAuth\Templates\TemplateRegistry;
 $templates       = new TemplateRegistry();
 $active_template = $templates->get( (string) ( $values['templates']['active_template'] ?? 'split-testimonial' ) );
 
-$providers = [
-	'google'   => __( 'Google', 'kmd-auth' ),
-	'facebook' => __( 'Facebook', 'kmd-auth' ),
-	'apple'    => __( 'Apple', 'kmd-auth' ),
-];
-
-$connected_count = 0;
-
-foreach ( $providers as $key => $label ) {
-	if ( ! empty( $values['oauth'][ $key ]['enabled'] ) && '' !== ( $values['oauth'][ $key ]['client_id'] ?? '' ) ) {
-		++$connected_count;
-	}
-}
+$connected_count = count( kmd_auth()->container()->get( \KMDAuth\Services\OAuth\OAuthManager::class )->enabled_providers() );
 
 $setup_steps = [
 	'template'     => '' !== ( $values['marketing']['heading'] ?? '' ) || '' !== ( $values['marketing']['testimonial_quote'] ?? '' ),
@@ -53,13 +41,13 @@ if ( ! function_exists( 'kmd_dash_url' ) ) {
 	<div class="kmd-card kmd-stat-card">
 		<span class="kmd-stat-card__label"><?php esc_html_e( 'Active Template', 'kmd-auth' ); ?></span>
 		<span class="kmd-stat-card__value kmd-stat-card__value--sm"><?php echo esc_html( $active_template['label'] ); ?></span>
-		<a class="kmd-card__link" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'templates' ) ); ?>"><?php esc_html_e( 'Change template', 'kmd-auth' ); ?> &rarr;</a>
+		<a class="kmd-card__link" data-kmd-nav data-kmd-tab="templates" href="<?php echo esc_url( kmd_dash_url( 'templates' ) ); ?>\"><?php esc_html_e( 'Change template', 'kmd-auth' ); ?> &rarr;</a>
 	</div>
 
 	<div class="kmd-card kmd-stat-card">
 		<span class="kmd-stat-card__label"><?php esc_html_e( 'Social Login', 'kmd-auth' ); ?></span>
 		<span class="kmd-stat-card__value"><?php echo esc_html( sprintf( /* translators: %d: connected provider count. */ __( '%d connected', 'kmd-auth' ), $connected_count ) ); ?></span>
-		<a class="kmd-card__link" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'oauth' ) ); ?>"><?php esc_html_e( 'Manage providers', 'kmd-auth' ); ?> &rarr;</a>
+		<a class="kmd-card__link" data-kmd-nav data-kmd-tab="oauth" href="<?php echo esc_url( kmd_dash_url( 'oauth' ) ); ?>\"><?php esc_html_e( 'Manage providers', 'kmd-auth' ); ?> &rarr;</a>
 	</div>
 
 	<div class="kmd-card kmd-stat-card">
@@ -72,10 +60,10 @@ if ( ! function_exists( 'kmd_dash_url' ) ) {
 <div class="kmd-card">
 	<h2><?php esc_html_e( 'Quick Actions', 'kmd-auth' ); ?></h2>
 	<div class="kmd-action-row">
-		<a class="kmd-btn-admin kmd-btn-admin--primary" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'templates' ) ); ?>"><?php esc_html_e( 'Choose a Template', 'kmd-auth' ); ?></a>
-		<a class="kmd-btn-admin" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'branding' ) ); ?>"><?php esc_html_e( 'Set Up Branding', 'kmd-auth' ); ?></a>
-		<a class="kmd-btn-admin" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'oauth' ) ); ?>"><?php esc_html_e( 'Connect Google', 'kmd-auth' ); ?></a>
-		<a class="kmd-btn-admin" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'pages' ) ); ?>"><?php esc_html_e( 'Create Pages', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin kmd-btn-admin--primary" data-kmd-nav data-kmd-tab="templates" href="<?php echo esc_url( kmd_dash_url( 'templates' ) ); ?>\"><?php esc_html_e( 'Choose a Template', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin" data-kmd-nav data-kmd-tab="branding" href="<?php echo esc_url( kmd_dash_url( 'branding' ) ); ?>\"><?php esc_html_e( 'Set Up Branding', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin" data-kmd-nav data-kmd-tab="oauth" href="<?php echo esc_url( kmd_dash_url( 'oauth' ) ); ?>\"><?php esc_html_e( 'Connect Google', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin" data-kmd-nav data-kmd-tab="pages" href="<?php echo esc_url( kmd_dash_url( 'pages' ) ); ?>\"><?php esc_html_e( 'Create Pages', 'kmd-auth' ); ?></a>
 	</div>
 </div>
 
@@ -99,15 +87,15 @@ if ( ! function_exists( 'kmd_dash_url' ) ) {
 				<tr><th><?php esc_html_e( 'Rate Limiting', 'kmd-auth' ); ?></th><td><?php echo ! empty( $values['security']['rate_limit_enabled'] ) ? esc_html__( 'Enabled', 'kmd-auth' ) : esc_html__( 'Disabled', 'kmd-auth' ); ?></td></tr>
 			</tbody>
 		</table>
-		<a class="kmd-card__link" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'system_status' ) ); ?>"><?php esc_html_e( 'Full diagnostics', 'kmd-auth' ); ?> &rarr;</a>
+		<a class="kmd-card__link" data-kmd-nav data-kmd-tab="system_status" href="<?php echo esc_url( kmd_dash_url( 'system_status' ) ); ?>\"><?php esc_html_e( 'Full diagnostics', 'kmd-auth' ); ?> &rarr;</a>
 	</div>
 </div>
 
 <div class="kmd-card">
 	<h2><?php esc_html_e( 'Documentation & Links', 'kmd-auth' ); ?></h2>
 	<div class="kmd-action-row">
-		<a class="kmd-btn-admin" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'documentation' ) ); ?>"><?php esc_html_e( 'Documentation', 'kmd-auth' ); ?></a>
-		<a class="kmd-btn-admin" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'import_export' ) ); ?>"><?php esc_html_e( 'Import / Export', 'kmd-auth' ); ?></a>
-		<a class="kmd-btn-admin" data-kmd-nav href="<?php echo esc_url( kmd_dash_url( 'about' ) ); ?>"><?php esc_html_e( 'About', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin" data-kmd-nav data-kmd-tab="documentation" href="<?php echo esc_url( kmd_dash_url( 'documentation' ) ); ?>\"><?php esc_html_e( 'Documentation', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin" data-kmd-nav data-kmd-tab="import_export" href="<?php echo esc_url( kmd_dash_url( 'import_export' ) ); ?>\"><?php esc_html_e( 'Import / Export', 'kmd-auth' ); ?></a>
+		<a class="kmd-btn-admin" data-kmd-nav data-kmd-tab="about" href="<?php echo esc_url( kmd_dash_url( 'about' ) ); ?>\"><?php esc_html_e( 'About', 'kmd-auth' ); ?></a>
 	</div>
 </div>

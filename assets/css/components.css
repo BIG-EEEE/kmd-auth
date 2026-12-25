@@ -75,7 +75,8 @@
 	outline: none;
 }
 
-.kmd-field--error .kmd-field__input {
+/* Outranks the templates' own input borders. */
+.kmd-auth .kmd-field--error .kmd-field__input {
 	border-color: var( --kmd-color-error );
 }
 
@@ -161,10 +162,12 @@
 }
 
 .kmd-checkbox__box {
+	position: relative;
+	flex-shrink: 0;
 	width: 18px;
 	height: 18px;
 	border-radius: var( --kmd-radius-sm );
-	border: 1px solid var( --kmd-color-border );
+	border: 1px solid #868e9b; /* 3:1 against the panel, per WCAG 1.4.11. */
 	background: var( --kmd-color-surface );
 	transition: background var( --kmd-duration-fast ) var( --kmd-ease-standard );
 }
@@ -172,6 +175,24 @@
 .kmd-checkbox__input:checked + .kmd-checkbox__box {
 	background: var( --kmd-color-accent );
 	border-color: var( --kmd-color-accent );
+}
+
+.kmd-checkbox__input:checked + .kmd-checkbox__box::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 5px;
+	width: 5px;
+	height: 9px;
+	border: solid var( --kmd-color-accent-contrast );
+	border-width: 0 2px 2px 0;
+	transform: rotate( 45deg );
+}
+
+/* The real input is invisible, so its box has to show keyboard focus. */
+.kmd-checkbox__input:focus-visible + .kmd-checkbox__box {
+	outline: 2px solid var( --kmd-color-accent );
+	outline-offset: 2px;
 }
 
 /* Buttons */
@@ -191,7 +212,9 @@
 	width: 100%;
 }
 
-.kmd-btn--primary {
+/* The second selector outranks the `.kmd-auth button` reset in base.css. */
+.kmd-btn--primary,
+.kmd-auth .kmd-btn--primary {
 	background: var( --kmd-color-accent );
 	color: var( --kmd-color-accent-contrast );
 	box-shadow: var( --kmd-shadow-sm );
@@ -259,6 +282,11 @@
 	border-top-color: transparent;
 	color: var( --kmd-color-accent-contrast );
 	animation: kmd-spin 700ms linear infinite;
+}
+
+[data-kmd-button-style="soft"] .kmd-btn.is-loading::after,
+[data-kmd-button-style="outline"] .kmd-btn.is-loading::after {
+	color: var( --kmd-color-accent );
 }
 
 @keyframes kmd-spin {
@@ -363,6 +391,14 @@ a.kmd-oauth-btn.is-loading {
 	color: var( --kmd-color-text );
 }
 
+/* Footer / copyright text from the Branding settings */
+.kmd-fine-print {
+	margin-top: var( --kmd-space-5 );
+	font-size: var( --kmd-font-size-xs );
+	text-align: center;
+	color: var( --kmd-color-text-muted );
+}
+
 /* Auth container (login/register/forgot tabs, no page reload) */
 .kmd-auth-container__tabs {
 	display: flex;
@@ -380,7 +416,7 @@ a.kmd-oauth-btn.is-loading {
 
 .kmd-auth-container__tab.is-active {
 	color: var( --kmd-color-accent );
-	border-bottom-color: var( --kmd-color-accent );
+	border-bottom: 2px solid var( --kmd-color-accent );
 }
 
 .kmd-auth-container__panel[hidden] {

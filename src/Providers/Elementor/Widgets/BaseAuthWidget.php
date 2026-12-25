@@ -11,6 +11,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Widget_Base;
 use KMDAuth\Shortcodes\ShortcodeManager;
+use KMDAuth\Templates\TemplateRegistry;
 
 /**
  * Shared plumbing for every KMD Auth Elementor widget: template/redirect
@@ -21,8 +22,22 @@ use KMDAuth\Shortcodes\ShortcodeManager;
  */
 abstract class BaseAuthWidget extends Widget_Base {
 
-	public function __construct( protected readonly ShortcodeManager $renderer, $data = [], $args = null ) {
-		parent::__construct( $data, $args );
+	/**
+	 * Looked up rather than injected: Elementor creates every placed widget
+	 * itself, as `new $class( $data, $args )`, so the constructor signature
+	 * has to stay the one it inherits.
+	 */
+	protected function renderer(): ShortcodeManager {
+		return kmd_auth()->container()->get( ShortcodeManager::class );
+	}
+
+	/**
+	 * @return array<string, string>
+	 */
+	protected function template_options(): array {
+		$templates = kmd_auth()->container()->get( TemplateRegistry::class )->all();
+
+		return [ '' => __( 'Site Default', 'kmd-auth' ) ] + array_map( static fn ( array $template ): string => $template['label'], $templates );
 	}
 
 	public function get_categories() {
@@ -50,12 +65,7 @@ abstract class BaseAuthWidget extends Widget_Base {
 				'label'   => __( 'Template', 'kmd-auth' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => '',
-				'options' => [
-					''       => __( 'Site Default', 'kmd-auth' ),
-					'split'  => __( 'Split Screen', 'kmd-auth' ),
-					'glass'  => __( 'Glass Card', 'kmd-auth' ),
-					'mobile' => __( 'Minimal Mobile', 'kmd-auth' ),
-				],
+				'options' => $this->template_options(),
 			]
 		);
 
@@ -101,7 +111,7 @@ abstract class BaseAuthWidget extends Widget_Base {
 				'label'      => __( 'Padding', 'kmd-auth' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
-				'selectors'  => [ '{{WRAPPER}} .kmd-glass-card, {{WRAPPER}} .kmd-minimal-card, {{WRAPPER}} .kmd-layout__form-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
+				'selectors'  => [ '{{WRAPPER}} .kmd-layout__form-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ],
 			]
 		);
 
@@ -112,17 +122,17 @@ abstract class BaseAuthWidget extends Widget_Base {
 
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
-			[ 'name' => 'kmd_background', 'types' => [ 'classic', 'gradient' ], 'selector' => '{{WRAPPER}} .kmd-glass-card, {{WRAPPER}} .kmd-minimal-card' ]
+			[ 'name' => 'kmd_background', 'types' => [ 'classic', 'gradient' ], 'selector' => '{{WRAPPER}} .kmd-layout__form-panel' ]
 		);
 
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
-			[ 'name' => 'kmd_border', 'selector' => '{{WRAPPER}} .kmd-glass-card, {{WRAPPER}} .kmd-minimal-card' ]
+			[ 'name' => 'kmd_border', 'selector' => '{{WRAPPER}} .kmd-layout__form-panel' ]
 		);
 
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
-			[ 'name' => 'kmd_shadow', 'selector' => '{{WRAPPER}} .kmd-glass-card, {{WRAPPER}} .kmd-minimal-card' ]
+			[ 'name' => 'kmd_shadow', 'selector' => '{{WRAPPER}} .kmd-layout__form-panel' ]
 		);
 
 		$this->end_controls_section();
@@ -154,7 +164,7 @@ abstract class BaseAuthWidget extends Widget_Base {
 	protected function render_auth( array $hide_selectors = [] ): void {
 		$settings = $this->get_settings_for_display();
 
-		$html = $this->renderer->render_instance(
+		$html = $this->renderer()->render_instance(
 			[
 				'mode'     => $this->mode(),
 				'template' => (string) ( $settings['template'] ?? '' ),

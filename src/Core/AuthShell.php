@@ -36,6 +36,8 @@ final class AuthShell {
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title><?php echo esc_html( $this->title( $form ) ); ?></title>
 <?php if ( '' !== $favicon ) : ?>
 <link rel="icon" href="<?php echo esc_url( $favicon ); ?>">
@@ -68,6 +70,6 @@ final class AuthShell {
 			'reset-password'  => __( 'Set new password', 'kmd-auth' ),
 		];
 
-		return sprintf( '%s — %s', $labels[ $form ] ?? __( 'Account', 'kmd-auth' ), get_bloginfo( 'name' ) );
+		return sprintf( '%s — %s', $labels[ $form ] ?? __( 'Account', 'kmd-auth' ), $this->appearance->brand_name() );
 	}
 }

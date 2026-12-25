@@ -30,7 +30,7 @@ final class ForgotPasswordController extends AjaxController implements Registrab
 	public function handle(): void {
 		$this->guard( 'forgot_password' );
 
-		$login = sanitize_text_field( (string) ( $_POST['email'] ?? '' ) );
+		$login = $this->input( 'email' );
 
 		if ( '' === $login ) {
 			wp_send_json_error( [ 'message' => __( 'Please enter your email address.', 'kmd-auth' ) ] );

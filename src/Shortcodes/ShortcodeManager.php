@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Shortcodes;
 
+use KMDAuth\Assets\AssetLoader;
 use KMDAuth\Core\AppearanceAttributes;
 use KMDAuth\Core\Registrable;
 use KMDAuth\Renderer\TemplateRenderer;
@@ -35,7 +36,8 @@ final class ShortcodeManager implements Registrable {
 
 	public function __construct(
 		private readonly TemplateRenderer $renderer,
-		private readonly AppearanceAttributes $appearance
+		private readonly AppearanceAttributes $appearance,
+		private readonly AssetLoader $assets
 	) {}
 
 	public function register(): void {
@@ -129,6 +131,8 @@ final class ShortcodeManager implements Registrable {
 	 * @param array<string, mixed> $args
 	 */
 	public function render_instance( array $args ): string {
+		$this->assets->enqueue();
+
 		$mode         = (string) ( $args['mode'] ?? 'login' );
 		$form         = self::MODE_ALIASES[ $mode ] ?? ( in_array( $mode, self::FORMS, true ) ? $mode : 'login' );
 		$template_key = (string) ( $args['template'] ?? '' );

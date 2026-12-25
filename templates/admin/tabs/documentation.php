@@ -11,7 +11,7 @@ $support_email = (string) \KMDAuth\Settings\SettingsManager::get( 'branding', 's
 ?>
 <div class="kmd-card">
 	<h2><?php esc_html_e( 'Documentation', 'kmd-auth' ); ?></h2>
-	<p class="kmd-card__intro"><?php esc_html_e( 'Shortcodes: [kmd_auth mode="login|register|forgot|reset" template="1|2|3" redirect="/dashboard" class="my-class"], plus [kmd_login], [kmd_register], [kmd_forgot_password], [kmd_reset_password], [kmd_logout].', 'kmd-auth' ); ?></p>
+	<p class="kmd-card__intro"><?php esc_html_e( 'Shortcodes: [kmd_auth mode="login|register|forgot|reset" template="1|2" redirect="/dashboard" class="my-class"], plus [kmd_login], [kmd_register], [kmd_forgot_password], [kmd_reset_password], [kmd_logout].', 'kmd-auth' ); ?></p>
 	<p class="kmd-card__intro"><?php esc_html_e( 'Elementor: drag in "KMD Login Form", "KMD Register Form", "KMD Forgot Password", or "KMD Auth Container" from the KMD Auth widget category.', 'kmd-auth' ); ?></p>
 	<p class="kmd-card__intro"><?php esc_html_e( 'Gutenberg: insert the "KMD Login", "KMD Register", or "KMD Auth" block.', 'kmd-auth' ); ?></p>
 	<p class="kmd-card__intro"><?php esc_html_e( 'Developer hooks/filters and the KMD_Auth API class are documented in docs/HOOKS.md inside the plugin folder.', 'kmd-auth' ); ?></p>

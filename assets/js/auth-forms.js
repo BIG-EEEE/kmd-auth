@@ -13,6 +13,13 @@
 		'reset-password': 'kmd_auth_reset_password'
 	};
 
+	/** Strings come from AssetLoader, so they follow the site language. */
+	function text( key ) {
+		var i18n = ( window.KMDAuthConfig && window.KMDAuthConfig.i18n ) || {};
+
+		return i18n[ key ] || '';
+	}
+
 	function initPasswordToggles( scope ) {
 		scope.querySelectorAll( '[data-kmd-toggle-password]' ).forEach( function ( toggle ) {
 			toggle.addEventListener( 'click', function () {
@@ -25,7 +32,7 @@
 
 				var showing = 'text' === input.type;
 				input.type = showing ? 'password' : 'text';
-				toggle.setAttribute( 'aria-label', showing ? 'Show password' : 'Hide password' );
+				toggle.setAttribute( 'aria-label', text( showing ? 'showPassword' : 'hidePassword' ) );
 				toggle.classList.toggle( 'is-visible', ! showing );
 			} );
 		} );
@@ -49,6 +56,10 @@
 		form.querySelectorAll( '.kmd-field__error' ).forEach( function ( el ) {
 			el.remove();
 		} );
+		form.querySelectorAll( '[aria-invalid]' ).forEach( function ( input ) {
+			input.removeAttribute( 'aria-invalid' );
+			input.removeAttribute( 'aria-describedby' );
+		} );
 	}
 
 	function applyFieldErrors( form, errors ) {
@@ -69,9 +80,19 @@
 
 			var message = document.createElement( 'p' );
 			message.className = 'kmd-field__error';
+			message.id = input.id + '-error';
 			message.textContent = errors[ name ];
 			field.appendChild( message );
+
+			input.setAttribute( 'aria-invalid', 'true' );
+			input.setAttribute( 'aria-describedby', message.id );
 		} );
+
+		var firstInvalid = form.querySelector( '[aria-invalid]' );
+
+		if ( firstInvalid ) {
+			firstInvalid.focus();
+		}
 	}
 
 	function showAlert( form, type, message ) {
@@ -134,7 +155,7 @@
 						return;
 					}
 
-					showAlert( form, 'error', data.message || 'Something went wrong. Please try again.' );
+					showAlert( form, 'error', data.message || text( 'genericError' ) );
 
 					if ( data.errors ) {
 						applyFieldErrors( form, data.errors );
@@ -142,7 +163,7 @@
 				} )
 				.catch( function () {
 					setLoading( form, false );
-					showAlert( form, 'error', 'A network error occurred. Please try again.' );
+					showAlert( form, 'error', text( 'networkError' ) );
 				} );
 		} );
 	}
@@ -152,6 +173,15 @@
 			link.addEventListener( 'click', function () {
 				link.classList.add( 'is-loading' );
 				link.setAttribute( 'aria-disabled', 'true' );
+			} );
+
+			// Coming back from the provider can restore this page exactly as
+			// it was left, with the link still disabled.
+			window.addEventListener( 'pageshow', function ( event ) {
+				if ( event.persisted ) {
+					link.classList.remove( 'is-loading' );
+					link.removeAttribute( 'aria-disabled' );
+				}
 			} );
 		} );
 	}
@@ -170,6 +200,7 @@
 
 					container.querySelectorAll( '[data-kmd-auth-switch]' ).forEach( function ( t ) {
 						t.classList.toggle( 'is-active', t === tab );
+						t.setAttribute( 'aria-selected', t === tab ? 'true' : 'false' );
 					} );
 
 					container.querySelectorAll( '[data-kmd-auth-panel]' ).forEach( function ( panel ) {

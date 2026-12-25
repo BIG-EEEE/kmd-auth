@@ -9,8 +9,8 @@ use KMDAuth\Core\Component;
 final class Checkbox implements Component {
 
 	public function render( array $props = [] ): string {
-		$id      = (string) ( $props['id'] ?? $props['name'] ?? '' );
 		$name    = (string) ( $props['name'] ?? '' );
+		$id      = (string) ( $props['id'] ?? wp_unique_id( 'kmd-' . $name . '-' ) );
 		$label   = (string) ( $props['label'] ?? '' );
 		$checked = ! empty( $props['checked'] ) ? ' checked' : '';
 

@@ -19,12 +19,8 @@
 	var ToggleControl = components.ToggleControl;
 	var ServerSideRender = serverSideRender;
 
-	var TEMPLATE_OPTIONS = [
-		{ label: __( 'Site Default', 'kmd-auth' ), value: '' },
-		{ label: __( 'Split Screen', 'kmd-auth' ), value: 'split' },
-		{ label: __( 'Glass Card', 'kmd-auth' ), value: 'glass' },
-		{ label: __( 'Minimal Mobile', 'kmd-auth' ), value: 'mobile' }
-	];
+	// From TemplateRegistry, by way of BlockManager.
+	var TEMPLATE_OPTIONS = window.KMDAuthBlocks.templates;
 
 	function commonControls( props, extra ) {
 		var attributes = props.attributes;
@@ -58,23 +54,33 @@
 	}
 
 	function preview( name, attributes ) {
-		return el( ServerSideRender, { block: name, attributes: attributes } );
+		// Disabled, so clicking the preview selects the block instead of
+		// following its links or submitting its form.
+		return el( components.Disabled, {}, el( ServerSideRender, { block: name, attributes: attributes } ) );
 	}
 
 	function registerAuthBlock( name, title, icon, extraControlsFactory ) {
+		var attributes = {
+			template: { type: 'string', default: '' },
+			redirect: { type: 'string', default: '' },
+			socialLogin: { type: 'boolean', default: true },
+			className: { type: 'string', default: '' }
+		};
+
+		// Must match BlockManager exactly — the preview request is rejected
+		// if it contains an attribute the server doesn't know.
+		if ( 'kmd-auth/auth' === name ) {
+			attributes.mode = { type: 'string', default: 'login' };
+		}
+
 		blocks.registerBlockType( name, {
+			apiVersion: 3,
 			title: title,
 			icon: icon,
 			category: 'widgets',
-			attributes: {
-				template: { type: 'string', default: '' },
-				redirect: { type: 'string', default: '' },
-				socialLogin: { type: 'boolean', default: true },
-				mode: { type: 'string', default: 'login' },
-				className: { type: 'string', default: '' }
-			},
+			attributes: attributes,
 			edit: function ( props ) {
-				var blockProps = useBlockProps ? useBlockProps() : {};
+				var blockProps = useBlockProps();
 
 				return el(
 					'div',

@@ -70,7 +70,7 @@ final class UserService {
 				'user_login'   => $data['username'],
 				'user_email'   => $data['email'],
 				'user_pass'    => $data['password'],
-				'display_name' => '' !== $data['name'] ? $data['name'] : $data['username'],
+				'display_name' => wp_slash( '' !== $data['name'] ? $data['name'] : $data['username'] ),
 				'role'         => $role,
 			]
 		);

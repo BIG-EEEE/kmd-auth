@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div class="kmd-card">
 	<h2><?php esc_html_e( 'Export', 'kmd-auth' ); ?></h2>
-	<p class="kmd-card__intro"><?php esc_html_e( 'Download every KMD Auth setting — branding, templates, colors, typography, emails, social login, redirects — as a single JSON file.', 'kmd-auth' ); ?></p>
+	<p class="kmd-card__intro"><?php esc_html_e( 'Download every KMD Auth setting — branding, templates, colors, typography, emails, social login, redirects — as a single JSON file. The file includes your Google client secret, so store it safely.', 'kmd-auth' ); ?></p>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="kmd_auth_export">
 		<?php wp_nonce_field( 'kmd_auth_export' ); ?>

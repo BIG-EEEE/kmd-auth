@@ -8,7 +8,7 @@ use KMDAuth\Models\Route;
 use KMDAuth\Settings\SettingsManager;
 
 /**
- * Builds and resolves the four virtual auth URLs from the configured slugs.
+ * Builds and resolves the virtual auth URLs from the configured slugs.
  * No rewrite rules or WordPress pages are involved — slugs are matched
  * directly against the request path.
  */
@@ -46,6 +46,45 @@ final class UrlManager {
 		return $this->routes()[ trim( $path, '/' ) ] ?? null;
 	}
 
+	/**
+	 * The auth route the current request is for, if any.
+	 */
+	public function match_current(): ?Route {
+		return $this->match( $this->current_path() );
+	}
+
+	/**
+	 * Whether a URL on this site points at one of the auth routes.
+	 */
+	public function is_auth_url( string $url ): bool {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+
+		if ( is_string( $host ) && $host !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+			return false;
+		}
+
+		return null !== $this->match( $this->relative_path( $url ) );
+	}
+
+	/**
+	 * The request path relative to the site's home URL, so routes also
+	 * match when WordPress is installed in a subdirectory.
+	 */
+	public function current_path(): string {
+		return $this->relative_path( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ) );
+	}
+
+	private function relative_path( string $url ): string {
+		$path      = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$home_path = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+
+		if ( '' !== $home_path && '/' !== $home_path && str_starts_with( $path, $home_path ) ) {
+			$path = substr( $path, strlen( $home_path ) );
+		}
+
+		return '/' . ltrim( $path, '/' );
+	}
+
 	public function url( string $form ): string {
 		foreach ( $this->routes() as $route ) {
 			if ( $route->form === $form ) {
@@ -73,6 +112,6 @@ final class UrlManager {
 	}
 
 	public function logout_url(): string {
-		return $this->url( 'logout' );
+		return add_query_arg( '_wpnonce', wp_create_nonce( 'kmd_auth_logout' ), $this->url( 'logout' ) );
 	}
 }

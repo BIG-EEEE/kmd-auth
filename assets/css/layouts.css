@@ -8,8 +8,14 @@
  * (kept as oklch() to preserve its exact palette); only the copy is
  * dynamic (MarketingContent/Wording), and the form itself is the plugin's
  * real, functional shared component set, restyled to match the source.
+ *
+ * The `--kmd-custom-*` properties are only set once the site owner picks
+ * their own accent color or radius (see AppearanceAttributes); until then
+ * the fallbacks below keep each template's original palette.
  */
 .kmd-layout--testimonial {
+	--kmd-color-accent: var( --kmd-custom-accent, oklch( 0.3 0.05 195 ) );
+	--kmd-color-accent-contrast: var( --kmd-custom-accent-contrast, #fff );
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	min-height: 100vh;
@@ -30,7 +36,7 @@
 }
 
 .kmd-layout--testimonial .kmd-logo--text .kmd-logo__mark {
-	background: oklch( 0.32 0.05 195 );
+	background: var( --kmd-custom-accent, oklch( 0.32 0.05 195 ) );
 	border-radius: 10px;
 }
 
@@ -60,27 +66,21 @@
 
 .kmd-layout--testimonial .kmd-field__input {
 	border: 1.5px solid oklch( 0.85 0.005 230 );
-	border-radius: 8px;
+	border-radius: var( --kmd-custom-radius, 8px );
 	padding: 11px 14px;
 }
 
 .kmd-layout--testimonial .kmd-field__input:focus {
-	border-color: oklch( 0.45 0.08 195 );
+	border-color: var( --kmd-custom-accent, oklch( 0.45 0.08 195 ) );
 	box-shadow: none;
 }
 
 .kmd-layout--testimonial .kmd-link {
-	color: oklch( 0.45 0.09 195 );
+	color: var( --kmd-custom-accent, oklch( 0.45 0.09 195 ) );
 }
 
 .kmd-layout--testimonial .kmd-btn--primary {
-	background: oklch( 0.3 0.05 195 );
-	border-radius: 8px;
-}
-
-.kmd-layout--testimonial .kmd-btn--primary:hover {
-	background: oklch( 0.26 0.05 195 );
-	filter: none;
+	border-radius: var( --kmd-custom-radius, 8px );
 }
 
 .kmd-layout--testimonial .kmd-divider__label {
@@ -94,7 +94,7 @@
 
 .kmd-layout--testimonial .kmd-oauth-btn {
 	border-color: oklch( 0.88 0.005 230 );
-	border-radius: 8px;
+	border-radius: var( --kmd-custom-radius, 8px );
 	color: oklch( 0.3 0.02 230 );
 }
 
@@ -221,6 +221,8 @@
  * the left; minimalist black/white serif-heading form on the right.
  */
 .kmd-layout--aurora {
+	--kmd-color-accent: var( --kmd-custom-accent, #000 );
+	--kmd-color-accent-contrast: var( --kmd-custom-accent-contrast, #fff );
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	min-height: 100vh;
@@ -358,38 +360,33 @@
 .kmd-layout--aurora .kmd-field__input {
 	border: 1px solid oklch( 0.9 0.003 90 );
 	background: oklch( 0.97 0.002 90 );
-	border-radius: 8px;
+	border-radius: var( --kmd-custom-radius, 8px );
 	padding: 11px 14px;
 	font-size: 13.5px;
 }
 
 .kmd-layout--aurora .kmd-field__input:focus {
-	border-color: #000;
+	border-color: var( --kmd-color-accent );
 	box-shadow: none;
 }
 
-.kmd-layout--aurora .kmd-checkbox__input:checked + .kmd-checkbox__box {
-	background: #000;
-	border-color: #000;
-}
-
 .kmd-layout--aurora .kmd-link {
-	color: oklch( 0.35 0.005 90 );
+	color: var( --kmd-custom-accent, oklch( 0.35 0.005 90 ) );
 }
 
 .kmd-layout--aurora .kmd-btn--primary {
-	background: #000;
-	border-radius: 8px;
+	border-radius: var( --kmd-custom-radius, 8px );
 }
 
-.kmd-layout--aurora .kmd-btn--primary:hover {
-	background: oklch( 0.25 0 0 );
+/* Darkening black does nothing, so this template lightens on hover. */
+[data-kmd-button-style="solid"] .kmd-layout--aurora .kmd-btn--primary:hover {
+	background: color-mix( in srgb, var( --kmd-color-accent ) 85%, #fff );
 	filter: none;
 }
 
 .kmd-layout--aurora .kmd-oauth-btn {
 	border-color: oklch( 0.88 0.003 90 );
-	border-radius: 8px;
+	border-radius: var( --kmd-custom-radius, 8px );
 	color: #000;
 }
 
@@ -418,10 +415,47 @@
 	}
 }
 
-/* Shortcode-embedded full-viewport takeover */
-.kmd-auth--embedded {
+/*
+ * Shortcode-embedded full-viewport takeover. Block themes give direct
+ * children of the content a max-width and `margin: auto !important`,
+ * which would shrink this to a strip in the middle of the screen.
+ */
+.kmd-auth.kmd-auth--embedded {
 	position: fixed;
 	inset: 0;
 	z-index: 999999;
+	max-width: none !important;
+	margin: 0 !important;
 	overflow: auto;
+}
+
+/*
+ * ...except where covering the viewport would bury the UI around it: the
+ * tabs of an auth container, and the block/Elementor editor canvas.
+ */
+.kmd-auth-container__panel .kmd-auth.kmd-auth--embedded,
+.editor-styles-wrapper .kmd-auth.kmd-auth--embedded,
+.elementor-editor-active .kmd-auth.kmd-auth--embedded {
+	position: relative;
+	z-index: auto;
+	min-height: 0;
+	container-type: inline-size;
+}
+
+.kmd-auth-container__panel .kmd-layout,
+.editor-styles-wrapper .kmd-layout,
+.elementor-editor-active .kmd-layout {
+	min-height: 0;
+}
+
+@container ( max-width: 760px ) {
+	.kmd-layout--testimonial,
+	.kmd-layout--aurora {
+		grid-template-columns: 1fr;
+	}
+
+	.kmd-marketing--testimonial,
+	.kmd-marketing--aurora {
+		display: none;
+	}
 }

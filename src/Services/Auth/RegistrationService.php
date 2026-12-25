@@ -21,7 +21,7 @@ final class RegistrationService {
 	) {}
 
 	/**
-	 * @param array<string, mixed> $data
+	 * @param array<string, mixed> $data Unslashed, except for the passwords.
 	 * @return WP_User|WP_Error
 	 */
 	public function register( array $data ) {
@@ -46,10 +46,14 @@ final class RegistrationService {
 		}
 
 		$generate = (bool) SettingsManager::get( 'general', 'generate_username_from_email', false );
-		$username = sanitize_user( (string) ( $data['username'] ?? '' ), true );
+		$username = trim( (string) ( $data['username'] ?? '' ) );
 
 		if ( $generate || '' === $username ) {
 			$username = '' !== $email ? $this->users->generate_username_from_email( $email ) : '';
+		} elseif ( sanitize_user( $username, true ) !== $username || ! validate_username( $username ) ) {
+			// Silently dropping characters would leave people with a
+			// username that isn't the one they typed.
+			$errors['username'] = __( 'Usernames can only contain letters, numbers, spaces, and . _ - @', 'kmd-auth' );
 		} elseif ( ! isset( $errors['email'] ) && $this->users->username_exists( $username ) ) {
 			$errors['username'] = __( 'That username is already taken.', 'kmd-auth' );
 		}
@@ -77,7 +81,7 @@ final class RegistrationService {
 		wp_new_user_notification( $user->ID );
 
 		if ( (bool) SettingsManager::get( 'general', 'auto_login_after_register', true ) ) {
-			$this->sessions->establish( $user );
+			$this->sessions->sign_in( $user );
 		}
 
 		/**

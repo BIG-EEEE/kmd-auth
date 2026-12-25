@@ -84,7 +84,11 @@ final class AdminAjaxController implements Registrable {
 			wp_send_json_error( [ 'message' => __( 'Nothing to save.', 'kmd-auth' ) ] );
 		}
 
-		$this->settings->save( wp_unslash( $submitted ) ); // phpcs:ignore -- sanitized inside SettingsManager::save()
+		$error = $this->settings->save( wp_unslash( $submitted ) ); // phpcs:ignore -- sanitized inside SettingsManager::save()
+
+		if ( '' !== $error ) {
+			wp_send_json_error( [ 'message' => $error ] );
+		}
 
 		wp_send_json_success( [ 'message' => __( 'Settings saved.', 'kmd-auth' ) ] );
 	}

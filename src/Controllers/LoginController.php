@@ -29,25 +29,18 @@ final class LoginController extends AjaxController implements Registrable {
 	public function handle(): void {
 		$this->guard( 'login' );
 
-		$login    = sanitize_text_field( (string) ( $_POST['email'] ?? '' ) );
-		$password = (string) ( $_POST['password'] ?? '' );
-		$remember = ! empty( $_POST['remember'] );
-
-		$result = $this->login->attempt( $login, $password, $remember );
+		$result = $this->login->attempt( $this->input( 'email' ), $this->password( 'password' ), ! empty( $_POST['remember'] ) );
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( [ 'message' => $this->validation->describe_wp_error( $result ) ] );
 		}
 
-		$this->security->clear_attempts( 'login' );
-
-		$requested = (string) ( $_POST['redirect_to'] ?? '' );
-		$referer   = (string) ( $_POST['referer'] ?? '' );
+		$this->security->release_attempt( 'login' );
 
 		wp_send_json_success(
 			[
 				'message'  => __( 'Welcome back!', 'kmd-auth' ),
-				'redirect' => $this->redirects->resolve( $result, $requested, $referer ),
+				'redirect' => $this->redirects->resolve( $result, $this->input_url( 'redirect_to' ), $this->input_url( 'referer' ) ),
 			]
 		);
 	}

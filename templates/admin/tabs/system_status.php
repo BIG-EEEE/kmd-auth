@@ -14,7 +14,7 @@ $rows = [
 	__( 'PHP Version', 'kmd-auth' )          => PHP_VERSION,
 	__( 'WordPress Version', 'kmd-auth' )    => $wp_version,
 	__( 'Active Theme', 'kmd-auth' )         => wp_get_theme()->get( 'Name' ),
-	__( 'Permalinks', 'kmd-auth' )           => '' !== $permalink_structure ? __( 'Pretty permalinks — required for /login style routes', 'kmd-auth' ) : __( 'Plain — KMD Auth still works, but URLs will look different', 'kmd-auth' ),
+	__( 'Permalinks', 'kmd-auth' )           => '' !== $permalink_structure ? __( 'Pretty permalinks — required for /login style routes', 'kmd-auth' ) : __( 'Plain — /login style routes need pretty permalinks, so wp-admin keeps using wp-login.php', 'kmd-auth' ),
 	__( 'REST API', 'kmd-auth' )             => function_exists( 'rest_get_url_prefix' ) ? __( 'Available', 'kmd-auth' ) : __( 'Unavailable', 'kmd-auth' ),
 	__( 'Google OAuth', 'kmd-auth' )         => $google_provider->is_enabled() ? __( 'Connected', 'kmd-auth' ) : __( 'Not configured', 'kmd-auth' ),
 	__( 'Outgoing Email (wp_mail)', 'kmd-auth' ) => function_exists( 'wp_mail' ) ? __( 'Available', 'kmd-auth' ) : __( 'Unavailable', 'kmd-auth' ),

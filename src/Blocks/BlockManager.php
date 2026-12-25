@@ -4,8 +4,10 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Blocks;
 
+use KMDAuth\Assets\AssetLoader;
 use KMDAuth\Core\Registrable;
 use KMDAuth\Shortcodes\ShortcodeManager;
+use KMDAuth\Templates\TemplateRegistry;
 
 /**
  * Three dynamic (server-rendered) Gutenberg blocks — registered directly
@@ -26,7 +28,11 @@ final class BlockManager implements Registrable {
 		'className'   => [ 'type' => 'string', 'default' => '' ],
 	];
 
-	public function __construct( private readonly ShortcodeManager $renderer ) {}
+	public function __construct(
+		private readonly ShortcodeManager $renderer,
+		private readonly AssetLoader $assets,
+		private readonly TemplateRegistry $templates
+	) {}
 
 	public function register(): void {
 		add_action( 'init', [ $this, 'register_blocks' ] );
@@ -34,27 +40,24 @@ final class BlockManager implements Registrable {
 	}
 
 	public function register_blocks(): void {
-		register_block_type(
-			'kmd-auth/login',
-			[
-				'attributes'      => self::ATTRIBUTES,
-				'render_callback' => fn( array $atts ): string => $this->render( 'login', $atts ),
-			]
-		);
+		$mode = [ 'mode' => [ 'type' => 'string', 'default' => 'login' ] ];
 
-		register_block_type(
-			'kmd-auth/register',
-			[
-				'attributes'      => self::ATTRIBUTES,
-				'render_callback' => fn( array $atts ): string => $this->render( 'register', $atts ),
-			]
-		);
+		$this->register_block( 'kmd-auth/login', self::ATTRIBUTES, fn ( array $atts ): string => $this->render( 'login', $atts ) );
+		$this->register_block( 'kmd-auth/register', self::ATTRIBUTES, fn ( array $atts ): string => $this->render( 'register', $atts ) );
+		$this->register_block( 'kmd-auth/auth', self::ATTRIBUTES + $mode, fn ( array $atts ): string => $this->render( (string) ( $atts['mode'] ?? 'login' ), $atts ) );
+	}
 
+	/**
+	 * @param array<string, array<string, mixed>> $attributes
+	 */
+	private function register_block( string $name, array $attributes, callable $render ): void {
 		register_block_type(
-			'kmd-auth/auth',
+			$name,
 			[
-				'attributes'      => array_merge( self::ATTRIBUTES, [ 'mode' => [ 'type' => 'string', 'default' => 'login' ] ] ),
-				'render_callback' => fn( array $atts ): string => $this->render( (string) ( $atts['mode'] ?? 'login' ), $atts ),
+				'api_version'          => 3,
+				'attributes'           => $attributes,
+				'render_callback'      => $render,
+				'editor_style_handles' => $this->assets->style_handles(),
 			]
 		);
 	}
@@ -95,5 +98,14 @@ final class BlockManager implements Registrable {
 			KMD_AUTH_VERSION,
 			true
 		);
+
+		$templates = [ [ 'label' => __( 'Site Default', 'kmd-auth' ), 'value' => '' ] ];
+
+		foreach ( $this->templates->all() as $key => $template ) {
+			$templates[] = [ 'label' => $template['label'], 'value' => $key ];
+		}
+
+		wp_localize_script( 'kmd-auth-blocks', 'KMDAuthBlocks', [ 'templates' => $templates ] );
+		wp_set_script_translations( 'kmd-auth-blocks', 'kmd-auth' );
 	}
 }

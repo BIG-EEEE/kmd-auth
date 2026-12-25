@@ -20,9 +20,7 @@ abstract class AjaxController {
 	 * or the client has been rate limited for this action.
 	 */
 	protected function guard( string $action ): void {
-		$nonce = sanitize_text_field( (string) ( $_POST['kmd_auth_nonce'] ?? '' ) );
-
-		if ( ! $this->security->verify_nonce( $nonce ) ) {
+		if ( ! $this->security->verify_nonce( $this->input( 'kmd_auth_nonce' ) ) ) {
 			wp_send_json_error( [ 'message' => __( 'Your session has expired. Please refresh the page and try again.', 'kmd-auth' ) ], 403 );
 		}
 
@@ -34,15 +32,32 @@ abstract class AjaxController {
 	}
 
 	/**
-	 * `wp_validate_redirect()` only substitutes `$default` for a malformed
-	 * or disallowed-host location — an empty location is returned as-is,
-	 * so the empty-string case is handled here before deferring to it.
+	 * A submitted single-line text field, unslashed and sanitized.
 	 */
-	protected function safe_redirect( string $requested, string $default ): string {
-		if ( '' === $requested ) {
-			return $default;
-		}
+	protected function input( string $key ): string {
+		$value = $_POST[ $key ] ?? '';
 
-		return wp_validate_redirect( $requested, $default );
+		return is_string( $value ) ? sanitize_text_field( wp_unslash( $value ) ) : '';
+	}
+
+	/**
+	 * A submitted URL, unslashed. RedirectResolver validates it.
+	 */
+	protected function input_url( string $key ): string {
+		$value = $_POST[ $key ] ?? '';
+
+		return is_string( $value ) ? esc_url_raw( wp_unslash( $value ) ) : '';
+	}
+
+	/**
+	 * A submitted password, exactly as received. WordPress slashes `$_POST`,
+	 * and core itself hashes and checks passwords in that slashed form
+	 * (see `wp_signon()` and `edit_user()`), so unslashing here would lock
+	 * out anyone with a quote or backslash in their password.
+	 */
+	protected function password( string $key ): string {
+		$value = $_POST[ $key ] ?? '';
+
+		return is_string( $value ) ? $value : '';
 	}
 }

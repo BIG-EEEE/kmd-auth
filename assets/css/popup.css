@@ -60,6 +60,26 @@
 	display: none;
 }
 
+/* The page templates, reduced to just their form. */
+.kmd-auth-popup .kmd-layout {
+	display: block;
+	min-height: 0;
+	padding: 0;
+	background: none;
+}
+
+.kmd-auth-popup .kmd-layout__marketing-panel {
+	display: none;
+}
+
+.kmd-auth-popup .kmd-layout .kmd-layout__form-panel {
+	padding: 0;
+}
+
+.kmd-auth-popup .kmd-layout .kmd-layout__form-inner {
+	max-width: none;
+}
+
 /* Animations — the variant is set via data-kmd-popup-animation on the root. */
 @keyframes kmd-popup-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kmd-popup-scale-in { from { opacity: 0; transform: scale( 0.94 ); } to { opacity: 1; transform: scale( 1 ); } }

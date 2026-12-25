@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Core;
 
+use KMDAuth\Config\Defaults;
 use KMDAuth\Settings\SettingsManager;
 
 /**
@@ -28,12 +29,18 @@ final class Wording {
 		$keys = self::HEADINGS[ $form ] ?? self::HEADINGS['login'];
 
 		return [
-			'heading'    => (string) SettingsManager::get( 'wording', $keys['heading'], '' ),
-			'subheading' => (string) SettingsManager::get( 'wording', $keys['subheading'], '' ),
+			'heading'    => $this->text( $keys['heading'] ),
+			'subheading' => $this->text( $keys['subheading'] ),
 		];
 	}
 
 	public function button( string $key ): string {
-		return (string) SettingsManager::get( 'wording', $key, '' );
+		return $this->text( $key );
+	}
+
+	private function text( string $key ): string {
+		$text = (string) SettingsManager::get( 'wording', $key, '' );
+
+		return '' !== $text ? $text : (string) ( Defaults::all()['wording'][ $key ] ?? '' );
 	}
 }

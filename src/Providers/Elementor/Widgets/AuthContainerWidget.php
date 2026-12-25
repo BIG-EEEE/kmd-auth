@@ -5,6 +5,7 @@ declare( strict_types = 1 );
 namespace KMDAuth\Providers\Elementor\Widgets;
 
 use Elementor\Controls_Manager;
+use KMDAuth\Core\AppearanceAttributes;
 
 /**
  * Renders login/register/forgot as tabs the visitor can switch between
@@ -14,11 +15,16 @@ use Elementor\Controls_Manager;
  */
 final class AuthContainerWidget extends BaseAuthWidget {
 
-	private const TABS = [
-		'login'    => 'login',
-		'register' => 'register',
-		'forgot'   => 'forgot-password',
-	];
+	/**
+	 * @return array<string, string> mode => label
+	 */
+	private function tabs(): array {
+		return [
+			'login'    => __( 'Login', 'kmd-auth' ),
+			'register' => __( 'Register', 'kmd-auth' ),
+			'forgot'   => __( 'Forgot Password', 'kmd-auth' ),
+		];
+	}
 
 	public function get_name() {
 		return 'kmd-auth-container';
@@ -48,11 +54,7 @@ final class AuthContainerWidget extends BaseAuthWidget {
 				'label'   => __( 'Default Tab', 'kmd-auth' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'login',
-				'options' => [
-					'login'    => __( 'Login', 'kmd-auth' ),
-					'register' => __( 'Register', 'kmd-auth' ),
-					'forgot'   => __( 'Forgot Password', 'kmd-auth' ),
-				],
+				'options' => $this->tabs(),
 			]
 		);
 
@@ -62,12 +64,7 @@ final class AuthContainerWidget extends BaseAuthWidget {
 				'label'   => __( 'Template', 'kmd-auth' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => '',
-				'options' => [
-					''       => __( 'Site Default', 'kmd-auth' ),
-					'split'  => __( 'Split Screen', 'kmd-auth' ),
-					'glass'  => __( 'Glass Card', 'kmd-auth' ),
-					'mobile' => __( 'Minimal Mobile', 'kmd-auth' ),
-				],
+				'options' => $this->template_options(),
 			]
 		);
 
@@ -87,27 +84,28 @@ final class AuthContainerWidget extends BaseAuthWidget {
 		$template    = (string) ( $settings['template'] ?? '' );
 		$redirect    = (string) ( $settings['redirect'] ?? '' );
 
-		echo '<div class="kmd-auth-container" data-kmd-auth-container data-kmd-auth-default="' . esc_attr( $default_tab ) . '">';
-		echo '<div class="kmd-auth-container__tabs">';
+		echo '<div class="kmd-auth kmd-auth-container" data-kmd-auth-container data-kmd-auth-default="' . esc_attr( $default_tab ) . '" style="' . esc_attr( ( new AppearanceAttributes() )->inline_style() ) . '">';
+		echo '<div class="kmd-auth-container__tabs" role="tablist">';
 
-		foreach ( array_keys( self::TABS ) as $tab ) {
+		foreach ( $this->tabs() as $tab => $label ) {
 			printf(
-				'<button type="button" class="kmd-auth-container__tab%1$s" data-kmd-auth-switch="%2$s">%3$s</button>',
+				'<button type="button" role="tab" aria-selected="%4$s" class="kmd-auth-container__tab%1$s" data-kmd-auth-switch="%2$s">%3$s</button>',
 				$tab === $default_tab ? ' is-active' : '',
 				esc_attr( $tab ),
-				esc_html( ucfirst( str_replace( '-', ' ', $tab ) ) )
+				esc_html( $label ),
+				$tab === $default_tab ? 'true' : 'false'
 			);
 		}
 
 		echo '</div>';
 
-		foreach ( array_keys( self::TABS ) as $tab ) {
-			$panel = $this->renderer->render_instance(
+		foreach ( array_keys( $this->tabs() ) as $tab ) {
+			$panel = $this->renderer()->render_instance(
 				[ 'mode' => $tab, 'template' => $template, 'redirect' => $redirect ]
 			);
 
 			printf(
-				'<div class="kmd-auth-container__panel" data-kmd-auth-panel="%1$s"%2$s>%3$s</div>',
+				'<div role="tabpanel" class="kmd-auth-container__panel" data-kmd-auth-panel="%1$s"%2$s>%3$s</div>',
 				esc_attr( $tab ),
 				$tab === $default_tab ? '' : ' hidden',
 				$panel // phpcs:ignore -- pre-escaped, from our own render pipeline

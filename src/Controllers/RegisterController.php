@@ -30,11 +30,11 @@ final class RegisterController extends AjaxController implements Registrable {
 		$this->guard( 'register' );
 
 		$data = [
-			'name'             => sanitize_text_field( (string) ( $_POST['name'] ?? '' ) ),
-			'email'            => sanitize_email( (string) ( $_POST['email'] ?? '' ) ),
-			'username'         => sanitize_user( (string) ( $_POST['username'] ?? '' ), true ),
-			'password'         => (string) ( $_POST['password'] ?? '' ),
-			'password_confirm' => (string) ( $_POST['password_confirm'] ?? '' ),
+			'name'             => $this->input( 'name' ),
+			'email'            => $this->input( 'email' ),
+			'username'         => $this->input( 'username' ),
+			'password'         => $this->password( 'password' ),
+			'password_confirm' => $this->password( 'password_confirm' ),
 		];
 
 		$user = $this->registration->register( $data );
@@ -50,12 +50,10 @@ final class RegisterController extends AjaxController implements Registrable {
 			);
 		}
 
-		$this->security->clear_attempts( 'register' );
-
 		wp_send_json_success(
 			[
 				'message'  => __( 'Your account has been created.', 'kmd-auth' ),
-				'redirect' => $this->redirects->resolve( $user, (string) ( $_POST['redirect_to'] ?? '' ), '', 'register' ),
+				'redirect' => $this->redirects->resolve( $user, $this->input_url( 'redirect_to' ), '', 'register' ),
 			]
 		);
 	}

@@ -30,10 +30,10 @@ final class ResetPasswordController extends AjaxController implements Registrabl
 	public function handle(): void {
 		$this->guard( 'reset_password' );
 
-		$key      = sanitize_text_field( (string) ( $_POST['key'] ?? '' ) );
-		$login    = sanitize_text_field( (string) ( $_POST['login'] ?? '' ) );
-		$password = (string) ( $_POST['password'] ?? '' );
-		$confirm  = (string) ( $_POST['password_confirm'] ?? '' );
+		$key      = $this->input( 'key' );
+		$login    = $this->input( 'login' );
+		$password = $this->password( 'password' );
+		$confirm  = $this->password( 'password_confirm' );
 
 		if ( '' === $key || '' === $login ) {
 			wp_send_json_error( [ 'message' => __( 'This reset link is invalid or has expired.', 'kmd-auth' ) ] );
@@ -57,11 +57,16 @@ final class ResetPasswordController extends AjaxController implements Registrabl
 		$strength_errors = $this->validation->password_strength_errors( $password, SettingsManager::all()['security'] );
 
 		if ( ! empty( $strength_errors ) ) {
-			wp_send_json_error( [ 'message' => $strength_errors[0] ] );
+			wp_send_json_error(
+				[
+					'message' => $strength_errors[0],
+					'errors'  => [ 'password' => $strength_errors[0] ],
+				]
+			);
 		}
 
 		$this->passwords->reset( $user, $password );
-		$this->security->clear_attempts( 'reset_password' );
+		$this->security->release_attempt( 'reset_password' );
 
 		wp_send_json_success(
 			[

@@ -21,7 +21,7 @@ final class ThemeIsolation implements Registrable {
 	}
 
 	public function isolate(): void {
-		if ( ! $this->is_auth_route() ) {
+		if ( null === $this->urls->match_current() ) {
 			return;
 		}
 
@@ -30,11 +30,5 @@ final class ThemeIsolation implements Registrable {
 		remove_all_actions( 'wp_footer' );
 		remove_all_actions( 'wp_print_styles' );
 		remove_all_actions( 'wp_print_scripts' );
-	}
-
-	private function is_auth_route(): bool {
-		$path = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
-
-		return null !== $this->urls->match( $path );
 	}
 }

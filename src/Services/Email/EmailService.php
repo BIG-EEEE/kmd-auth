@@ -8,20 +8,41 @@ use KMDAuth\Core\Registrable;
 use KMDAuth\Settings\SettingsManager;
 
 /**
- * Thin `wp_mail()` wrapper plus a branding hook. Reserved for future
- * templated/branded emails — M2 relies on WordPress's own reset and
- * new-user notification emails, which already send through `wp_mail()`.
+ * Applies the "Emails" sender settings to `wp_mail()`. Only WordPress's
+ * own default sender is replaced, so a name or address another plugin
+ * chose for its own messages is left alone.
  */
 final class EmailService implements Registrable {
 
 	public function register(): void {
 		add_filter( 'wp_mail_from_name', [ $this, 'filter_from_name' ] );
+		add_filter( 'wp_mail_from', [ $this, 'filter_from_email' ] );
 	}
 
 	public function filter_from_name( string $name ): string {
-		$brand = (string) SettingsManager::get( 'general', 'brand_name', '' );
+		if ( 'WordPress' !== $name ) {
+			return $name;
+		}
 
-		return '' !== $brand ? $brand : $name;
+		$sender = (string) SettingsManager::get( 'email', 'sender_name', '' );
+		$sender = '' !== $sender ? $sender : (string) SettingsManager::get( 'general', 'brand_name', '' );
+
+		return '' !== $sender ? wp_specialchars_decode( $sender, ENT_QUOTES ) : $name;
+	}
+
+	/**
+	 * The admin email is this setting's default and is often a mailbox on
+	 * another domain (Gmail etc.) that this server may not send as — mail
+	 * "from" it would be rejected as spoofed. It counts as "not set".
+	 */
+	public function filter_from_email( string $email ): string {
+		$sender = (string) SettingsManager::get( 'email', 'sender_email', '' );
+
+		if ( ! str_starts_with( $email, 'wordpress@' ) || ! is_email( $sender ) || get_option( 'admin_email' ) === $sender ) {
+			return $email;
+		}
+
+		return $sender;
 	}
 
 	/**

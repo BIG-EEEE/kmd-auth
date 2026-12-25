@@ -5,6 +5,7 @@ declare( strict_types = 1 );
 namespace KMDAuth\Providers\Google;
 
 use KMDAuth\Routing\UrlManager;
+use KMDAuth\Services\Auth\LoginService;
 use KMDAuth\Services\Auth\RedirectResolver;
 use KMDAuth\Services\Auth\SessionService;
 use KMDAuth\Services\Auth\UserService;
@@ -21,24 +22,13 @@ use WP_User;
  */
 final class GoogleAuthController {
 
-	private const ERROR_COPY = [
-		'access_denied'         => 'Google sign-in was cancelled.',
-		'invalid_request'       => 'That Google sign-in link is invalid. Please try again.',
-		'invalid_state'         => 'Your Google sign-in session expired. Please try again.',
-		'token_exchange_failed' => 'Google sign-in could not be completed. Please try again.',
-		'invalid_token'         => 'Google sign-in could not be verified. Please try again.',
-		'profile_fetch_failed'  => 'Could not retrieve your Google profile. Please try again.',
-		'invalid_profile'       => 'Google did not return a usable profile. Please try again.',
-		'email_not_verified'    => 'Please verify your email address with Google before continuing.',
-		'account_error'         => 'We could not sign you in with Google. Please try again or use your password.',
-	];
-
 	public function __construct(
 		private readonly GoogleClient $client,
 		private readonly UserService $users,
 		private readonly SessionService $sessions,
 		private readonly UrlManager $urls,
-		private readonly RedirectResolver $redirects
+		private readonly RedirectResolver $redirects,
+		private readonly LoginService $login
 	) {}
 
 	public function register(): void {
@@ -46,6 +36,8 @@ final class GoogleAuthController {
 	}
 
 	public function handle( GoogleProvider $provider ): void {
+		nocache_headers();
+
 		if ( isset( $_GET['error'] ) ) {
 			$this->fail( 'access_denied' );
 		}
@@ -81,6 +73,11 @@ final class GoogleAuthController {
 			$this->fail( 'profile_fetch_failed' );
 		}
 
+		// OpenID Connect requires this: both must describe the same person.
+		if ( ( $raw_profile['sub'] ?? '' ) !== ( $claims['sub'] ?? null ) ) {
+			$this->fail( 'invalid_token' );
+		}
+
 		$profile = GoogleProfile::from_array( array_merge( $claims, $raw_profile ) );
 
 		if ( '' === $profile->id || '' === $profile->email ) {
@@ -94,10 +91,17 @@ final class GoogleAuthController {
 		$user = $this->find_or_create_user( $profile );
 
 		if ( is_wp_error( $user ) ) {
-			$this->fail( 'account_error' );
+			$this->fail( 'registration_disabled' === $user->get_error_code() ? 'registration_disabled' : 'account_error' );
 		}
 
-		$this->sessions->establish( $user );
+		if ( $this->login->is_disabled( $user ) ) {
+			$this->fail( 'account_disabled' );
+		}
+
+		$this->sessions->sign_in( $user );
+
+		/** This action is documented in src/Services/Auth/LoginService.php */
+		do_action( 'kmd_auth_after_login', $user );
 
 		$requested = (string) ( $state_data['redirect_to'] ?? '' );
 
@@ -157,6 +161,10 @@ final class GoogleAuthController {
 			return $by_email;
 		}
 
+		if ( ! (bool) SettingsManager::get( 'general', 'registration_enabled', true ) ) {
+			return new WP_Error( 'registration_disabled' );
+		}
+
 		$username = $this->users->generate_username_from_email( $profile->email );
 		$role     = (string) SettingsManager::get( 'general', 'default_role', 'subscriber' );
 
@@ -188,6 +196,9 @@ final class GoogleAuthController {
 		// core's own notification no longer emails plaintext credentials.
 		wp_new_user_notification( $created->ID, null, 'admin' );
 
+		/** This action is documented in src/Services/Auth/RegistrationService.php */
+		do_action( 'kmd_auth_after_register', $created );
+
 		return $created;
 	}
 
@@ -205,10 +216,19 @@ final class GoogleAuthController {
 	}
 
 	public static function describe_error( string $code ): string {
-		if ( ! isset( self::ERROR_COPY[ $code ] ) ) {
-			return __( 'Google sign-in failed. Please try again.', 'kmd-auth' );
-		}
-
-		return __( self::ERROR_COPY[ $code ], 'kmd-auth' );
+		return match ( $code ) {
+			'access_denied'         => __( 'Google sign-in was cancelled.', 'kmd-auth' ),
+			'invalid_request'       => __( 'That Google sign-in link is invalid. Please try again.', 'kmd-auth' ),
+			'invalid_state'         => __( 'Your Google sign-in session expired. Please try again.', 'kmd-auth' ),
+			'token_exchange_failed' => __( 'Google sign-in could not be completed. Please try again.', 'kmd-auth' ),
+			'invalid_token'         => __( 'Google sign-in could not be verified. Please try again.', 'kmd-auth' ),
+			'profile_fetch_failed'  => __( 'Could not retrieve your Google profile. Please try again.', 'kmd-auth' ),
+			'invalid_profile'       => __( 'Google did not return a usable profile. Please try again.', 'kmd-auth' ),
+			'email_not_verified'    => __( 'Please verify your email address with Google before continuing.', 'kmd-auth' ),
+			'registration_disabled' => __( 'New account registration is currently closed.', 'kmd-auth' ),
+			'account_disabled'      => __( 'This account has been disabled.', 'kmd-auth' ),
+			'account_error'         => __( 'We could not sign you in with Google. Please try again or use your password.', 'kmd-auth' ),
+			default                 => __( 'Google sign-in failed. Please try again.', 'kmd-auth' ),
+		};
 	}
 }

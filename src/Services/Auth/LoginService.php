@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Services\Auth;
 
+use KMDAuth\Core\Registrable;
 use KMDAuth\Settings\SettingsManager;
 use WP_Error;
 use WP_User;
@@ -13,11 +14,41 @@ use WP_User;
  * `wp_signon()`. Contains the only authentication logic in the plugin —
  * controllers call this, never WordPress APIs directly.
  */
-final class LoginService {
+final class LoginService implements Registrable {
 
 	public function __construct( private readonly SessionService $sessions ) {}
 
+	public function register(): void {
+		// After core's own checks (20–99), so a disabled account is only
+		// revealed to someone who knows its password — and is refused on
+		// wp-login.php and XML-RPC too, not just on our own form.
+		add_filter( 'authenticate', [ $this, 'reject_disabled' ], 100 );
+	}
+
 	/**
+	 * @param WP_User|WP_Error|null $user
+	 * @return WP_User|WP_Error|null
+	 */
+	public function reject_disabled( $user ) {
+		if ( $user instanceof WP_User && $this->is_disabled( $user ) ) {
+			return new WP_Error( 'account_disabled', __( 'This account has been disabled.', 'kmd-auth' ) );
+		}
+
+		return $user;
+	}
+
+	public function is_disabled( WP_User $user ): bool {
+		/**
+		 * Lets a site owner disable a specific account without deleting it.
+		 *
+		 * @param bool    $disabled Whether the account may not sign in.
+		 * @param WP_User $user     The account being signed in to.
+		 */
+		return (bool) apply_filters( 'kmd_auth_user_is_disabled', false, $user );
+	}
+
+	/**
+	 * @param string $password Slashed, like `wp_signon()` itself expects.
 	 * @return WP_User|WP_Error
 	 */
 	public function attempt( string $login, string $password, bool $remember ) {
@@ -38,20 +69,8 @@ final class LoginService {
 			return new WP_Error( 'empty_password', __( 'Please enter your password.', 'kmd-auth' ) );
 		}
 
-		$is_email = is_email( $login );
-
-		if ( ! $is_email && ! (bool) SettingsManager::get( 'general', 'allow_username_login', true ) ) {
-			return new WP_Error( 'invalid_username', __( 'Please sign in with your email address.', 'kmd-auth' ) );
-		}
-
-		$existing_user = $is_email ? get_user_by( 'email', $login ) : get_user_by( 'login', $login );
-
-		/**
-		 * Lets a site owner (or a future milestone) disable a specific
-		 * account without deleting it.
-		 */
-		if ( $existing_user instanceof WP_User && apply_filters( 'kmd_auth_user_is_disabled', false, $existing_user ) ) {
-			return new WP_Error( 'account_disabled', __( 'This account has been disabled.', 'kmd-auth' ) );
+		if ( ! is_email( $login ) && ! (bool) SettingsManager::get( 'general', 'allow_username_login', true ) ) {
+			return new WP_Error( 'username_login_disabled', __( 'Please sign in with your email address.', 'kmd-auth' ) );
 		}
 
 		$result = wp_signon(

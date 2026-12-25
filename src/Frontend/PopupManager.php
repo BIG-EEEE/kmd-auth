@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Frontend;
 
+use KMDAuth\Core\AppearanceAttributes;
 use KMDAuth\Core\Registrable;
 use KMDAuth\Renderer\TemplateRenderer;
 use KMDAuth\Settings\SettingsManager;
@@ -21,7 +22,10 @@ final class PopupManager implements Registrable {
 	// sense reached via the emailed link, not a "sign in" button.
 	private const PANELS = [ 'login', 'register', 'forgot-password' ];
 
-	public function __construct( private readonly TemplateRenderer $renderer ) {}
+	public function __construct(
+		private readonly TemplateRenderer $renderer,
+		private readonly AppearanceAttributes $appearance
+	) {}
 
 	public function register(): void {
 		add_action( 'wp_footer', [ $this, 'maybe_render' ] );
@@ -34,7 +38,14 @@ final class PopupManager implements Registrable {
 
 		$animation = (string) SettingsManager::get( 'frontend', 'popup_animation', 'fade' );
 		?>
-		<div id="kmd-auth-popup" class="kmd-auth-popup" data-kmd-popup-animation="<?php echo esc_attr( $animation ); ?>" hidden>
+		<div
+			id="kmd-auth-popup"
+			class="kmd-auth kmd-auth-popup<?php echo $this->appearance->animations_enabled() ? '' : ' kmd-auth--no-animations'; ?>"
+			data-kmd-popup-animation="<?php echo esc_attr( $animation ); ?>"
+			data-kmd-button-style="<?php echo esc_attr( $this->appearance->button_style() ); ?>"
+			style="<?php echo esc_attr( $this->appearance->inline_style() ); ?>"
+			hidden
+		>
 			<div class="kmd-auth-popup__backdrop" data-kmd-popup-close></div>
 			<div class="kmd-auth-popup__dialog" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Sign in', 'kmd-auth' ); ?>">
 				<button type="button" class="kmd-auth-popup__close" data-kmd-popup-close aria-label="<?php esc_attr_e( 'Close', 'kmd-auth' ); ?>">&times;</button>

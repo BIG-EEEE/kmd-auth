@@ -30,7 +30,7 @@ final class PageInstaller {
 		foreach ( self::PAGES as $option_key => $page ) {
 			$existing_id = (int) ( $stored[ $option_key ] ?? 0 );
 
-			if ( $existing_id > 0 && get_post( $existing_id ) instanceof \WP_Post ) {
+			if ( $existing_id > 0 && ! in_array( get_post_status( $existing_id ), [ false, 'trash' ], true ) ) {
 				$result[ $option_key ] = $existing_id;
 				continue;
 			}

@@ -48,7 +48,7 @@ final class RegisterWidget extends BaseAuthWidget {
 		}
 
 		if ( 'yes' !== ( $settings['show_social_signup'] ?? 'yes' ) ) {
-			$hide[] = '.kmd-oauth-group, .kmd-divider';
+			array_push( $hide, '.kmd-oauth-group', '.kmd-divider' );
 		}
 
 		if ( 'yes' !== ( $settings['show_login_link'] ?? 'yes' ) ) {

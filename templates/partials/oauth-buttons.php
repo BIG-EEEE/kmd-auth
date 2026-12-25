@@ -31,7 +31,7 @@ uksort(
 			<?php
 			$custom_label = trim( (string) ( $oauth_settings[ $id ]['button_label'] ?? '' ) );
 			$label        = '' !== $custom_label ? $custom_label : sprintf(
-				/* translators: %s: OAuth provider name. */
+				/* translators: %s: provider name. */
 				__( 'Continue with %s', 'kmd-auth' ),
 				$provider->label()
 			);

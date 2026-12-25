@@ -17,7 +17,7 @@ final class OAuthButton implements Component {
 	public function render( array $props = [] ): string {
 		$provider = (string) ( $props['provider'] ?? 'google' );
 		$label    = (string) ( $props['label'] ?? sprintf(
-			/* translators: %s: OAuth provider name. */
+			/* translators: %s: provider name. */
 			__( 'Continue with %s', 'kmd-auth' ),
 			ucfirst( $provider )
 		) );

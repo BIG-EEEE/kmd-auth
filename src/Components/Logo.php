@@ -4,13 +4,14 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Components;
 
+use KMDAuth\Core\AppearanceAttributes;
 use KMDAuth\Core\Component;
 
 final class Logo implements Component {
 
 	public function render( array $props = [] ): string {
 		$url       = (string) ( $props['url'] ?? '' );
-		$site_name = (string) ( $props['site_name'] ?? get_bloginfo( 'name' ) );
+		$site_name = (string) ( $props['site_name'] ?? ( new AppearanceAttributes() )->brand_name() );
 
 		if ( '' !== $url ) {
 			return sprintf(

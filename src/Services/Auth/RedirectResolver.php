@@ -4,6 +4,7 @@ declare( strict_types = 1 );
 
 namespace KMDAuth\Services\Auth;
 
+use KMDAuth\Routing\UrlManager;
 use KMDAuth\Settings\SettingsManager;
 use WP_User;
 
@@ -15,13 +16,20 @@ use WP_User;
  */
 final class RedirectResolver {
 
+	public function __construct( private readonly UrlManager $urls ) {}
+
 	/**
 	 * @param string $context 'login' or 'register' — selects which filter
 	 *   fires (`kmd_auth_login_redirect` / `kmd_auth_register_redirect`).
 	 */
 	public function resolve( WP_User $user, string $requested, string $referer = '', string $context = 'login' ): string {
-		$default = (string) SettingsManager::get( 'redirects', 'login_redirect_url', admin_url() );
+		$default = (string) SettingsManager::get( 'redirects', 'login_redirect_url', '' );
+		$default = '' !== $default ? $default : admin_url();
 		$url     = $default;
+
+		// Landing back on /login — or worse, /logout — is never useful.
+		$requested = $this->urls->is_auth_url( $requested ) ? '' : $requested;
+		$referer   = $this->urls->is_auth_url( $referer ) ? '' : $referer;
 
 		if ( '' !== $requested ) {
 			$url = wp_validate_redirect( $requested, $default );
